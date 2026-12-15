@@ -97,8 +97,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
       _Mode.signUp => l.signUp,
       _Mode.reset => l.forgotPassword,
     };
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
+    return AppScaffold(
+      appBar: GlassAppBar(title: Text(title)),
       body: Form(
         key: _form,
         child: AutofillGroup(

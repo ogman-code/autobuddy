@@ -4,8 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'glass.dart';
 
-/// Flächige Karte ohne Schatten. Mit [onTap] wird sie zur Schaltfläche.
+export 'glass.dart';
+
+/// Durchscheinende Karte mit feiner Kante. Mit [onTap] wird sie zur Schaltfläche.
 class Panel extends StatelessWidget {
   const Panel({
     super.key,
@@ -22,8 +25,11 @@ class Panel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: color ?? context.colors.panel,
-    borderRadius: BorderRadius.circular(AppTheme.radius),
+    color: color ?? context.colors.glass,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppTheme.radius),
+      side: BorderSide(color: context.colors.glassEdge),
+    ),
     clipBehavior: Clip.antiAlias,
     child: InkWell(
       onTap: onTap,
@@ -58,13 +64,13 @@ class SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(4, 24, 0, 10),
+    padding: const EdgeInsets.fromLTRB(4, 28, 4, 12),
     child: Row(
       children: [
         Expanded(
           child: Semantics(
             header: true,
-            child: Text(text, style: context.text.titleMedium),
+            child: Text(text, style: context.text.titleLarge),
           ),
         ),
         ?trailing,
@@ -120,13 +126,13 @@ class EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Center(
     child: SingleChildScrollView(
-      padding: const EdgeInsets.all(32),
+      padding: const EdgeInsets.all(32) + MediaQuery.paddingOf(context),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 380),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 52, color: context.colors.textMuted),
+            IconBadge(icon, size: 92),
             const SizedBox(height: 20),
             Text(
               title,
@@ -201,14 +207,14 @@ class _SkeletonListState extends State<SkeletonList>
     opacity: _pulse,
     child: ListView(
       physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16) + MediaQuery.paddingOf(context),
       children: [
         for (final h in widget.heights)
           Container(
             height: h,
             margin: const EdgeInsets.only(bottom: 12),
             decoration: BoxDecoration(
-              color: context.colors.panel,
+              color: context.colors.glass,
               borderRadius: BorderRadius.circular(AppTheme.radius),
             ),
           ),
@@ -238,7 +244,7 @@ class PageBody extends StatelessWidget {
       return ListView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: EdgeInsets.only(
-          top: header == null ? 8 : 0,
+          top: header == null ? 8 + MediaQuery.paddingOf(context).top : 0,
           bottom: bottom + MediaQuery.paddingOf(context).bottom,
         ),
         children: [

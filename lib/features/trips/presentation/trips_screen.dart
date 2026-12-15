@@ -20,6 +20,13 @@ String tripCategoryLabel(AppLocalizations l, TripCategory c) => switch (c) {
   TripCategory.other => l.catOther,
 };
 
+IconData tripCategoryIcon(TripCategory c) => switch (c) {
+  TripCategory.private => Icons.person_rounded,
+  TripCategory.business => Icons.work_rounded,
+  TripCategory.commute => Icons.apartment_rounded,
+  TripCategory.other => Icons.route_rounded,
+};
+
 class TripsScreen extends ConsumerStatefulWidget {
   const TripsScreen({super.key});
 
@@ -35,18 +42,20 @@ class _TripsScreenState extends ConsumerState<TripsScreen> {
     final l = context.l;
     final vehicle = ref.watch(activeVehicleProvider).value;
     final trips = ref.watch(tripsProvider);
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: GlassAppBar(
+        large: true,
         title: Text(l.navTrips),
         actions: [
           if (vehicle != null) ...[
-            IconButton(
-              icon: const Icon(Icons.radio_button_checked_rounded),
+            BarButton(
+              icon: Icons.radio_button_checked_rounded,
               tooltip: l.recordingTitle,
               onPressed: () => context.push('/record'),
             ),
-            IconButton(
-              icon: const Icon(Icons.add_rounded),
+            BarButton(
+              icon: Icons.add_rounded,
+              primary: true,
               tooltip: l.addTrip,
               onPressed: () => context.push('/trip/new'),
             ),
@@ -158,16 +167,20 @@ class _TripsScreenState extends ConsumerState<TripsScreen> {
           ),
         ),
         const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final c in [null, ...TripCategory.values])
-              ChoiceChip(
-                label: Text(c == null ? l.all : tripCategoryLabel(l, c)),
-                selected: _category == c,
-                onSelected: (_) => setState(() => _category = c),
-              ),
-          ],
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(
+            spacing: 8,
+            children: [
+              for (final c in [null, ...TripCategory.values])
+                ChoiceChip(
+                  label: Text(c == null ? l.all : tripCategoryLabel(l, c)),
+                  selected: _category == c,
+                  onSelected: (_) => setState(() => _category = c),
+                ),
+            ],
+          ),
         ),
         if (shown.isEmpty)
           Padding(
@@ -208,6 +221,12 @@ class _TripRow extends ConsumerWidget {
     final route = [?trip.startLabel, ?trip.endLabel].join(' – ');
     return ListTile(
       onTap: () => context.push('/trip/${trip.id}'),
+      leading: IconBadge(
+        rejected
+            ? Icons.block_rounded
+            : tripCategoryIcon(TripCategory.parse(trip.category)),
+        color: rejected ? c.textMuted : c.accent,
+      ),
       title: Text(route.isEmpty ? fmt.weekday(trip.startedAt) : route),
       subtitle: Text(
         [
@@ -221,7 +240,7 @@ class _TripRow extends ConsumerWidget {
       trailing: Text(
         fmt.distance(trip.distanceM),
         style: AppTheme.figures.copyWith(
-          fontSize: 20,
+          fontSize: 17,
           color: rejected ? c.textMuted : c.text,
           decoration: rejected ? TextDecoration.lineThrough : null,
         ),
@@ -250,6 +269,7 @@ class PendingTripCard extends ConsumerWidget {
       if (vehicles.length > 1) {
         final picked = await showModalBottomSheet<String>(
           context: context,
+          useRootNavigator: true,
           builder: (context) => SafeArea(
             child: Column(
               mainAxisSize: MainAxisSize.min,

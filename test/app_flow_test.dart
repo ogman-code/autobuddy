@@ -121,6 +121,9 @@ void main() {
     expect(find.textContaining('eine Fahrt über 24,5 km'), findsOneWidget);
     await tapText(tester, 'Ja, mit meinem Fahrzeug');
     await tapText(tester, 'Home');
+    // Die Seite behält ihre Scrollposition, der Tachostand steht ganz oben.
+    await tester.drag(find.byType(ListView).first, const Offset(0, 1500));
+    await tester.pumpAndSettle();
     expect(find.text('10.025'), findsOneWidget);
     expect(find.text('Geschätzt'), findsOneWidget);
     await finish(tester);

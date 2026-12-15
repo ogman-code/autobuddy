@@ -184,7 +184,7 @@ class _LoadedState<T extends Object> extends ConsumerState<_Loaded<T>> {
   Widget build(BuildContext context) {
     final value = _value ??= widget.select(ref);
     return value == null
-        ? Scaffold(appBar: AppBar(), body: const SkeletonList())
+        ? AppScaffold(appBar: const GlassAppBar(), body: const SkeletonList())
         : widget.builder(value);
   }
 }
@@ -196,24 +196,42 @@ class _Shell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    final safe = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
+      extendBody: true,
       body: shell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) {
-          HapticFeedback.selectionClick();
-          shell.goBranch(i, initialLocation: i == shell.currentIndex);
-        },
-        destinations: [
-          for (final (icon, label) in [
-            (Icons.speed_rounded, l.navHome),
-            (Icons.garage_rounded, l.navGarage),
-            (Icons.route_rounded, l.navTrips),
-            (Icons.bar_chart_rounded, l.navCosts),
-            (Icons.person_rounded, l.navProfile),
-          ])
-            NavigationDestination(icon: Icon(icon), label: label),
-        ],
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.fromLTRB(16, 0, 16, safe > 0 ? safe - 8 : 12),
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: Glass(
+              radius: 33,
+              child: MediaQuery.removePadding(
+                context: context,
+                removeBottom: true,
+                child: NavigationBar(
+                  selectedIndex: shell.currentIndex,
+                  onDestinationSelected: (i) {
+                    HapticFeedback.selectionClick();
+                    shell.goBranch(i, initialLocation: i == shell.currentIndex);
+                  },
+                  destinations: [
+                    for (final (icon, label) in [
+                      (Icons.speed_rounded, l.navHome),
+                      (Icons.garage_rounded, l.navGarage),
+                      (Icons.route_rounded, l.navTrips),
+                      (Icons.bar_chart_rounded, l.navCosts),
+                      (Icons.person_rounded, l.navProfile),
+                    ])
+                      NavigationDestination(icon: Icon(icon), label: label),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

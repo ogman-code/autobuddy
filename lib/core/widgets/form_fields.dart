@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../format/formatters.dart';
 import '../theme/app_theme.dart';
+import 'glass.dart';
 
 const fieldGap = SizedBox(height: 12);
 
@@ -251,13 +252,13 @@ class _FormPageState extends State<FormPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
+  Widget build(BuildContext context) => AppScaffold(
+    appBar: GlassAppBar(
       title: Text(widget.title),
       actions: [
         if (widget.onDelete != null)
-          IconButton(
-            icon: const Icon(Icons.delete_outline_rounded),
+          BarButton(
+            icon: Icons.delete_outline_rounded,
             tooltip: context.l.delete,
             onPressed: widget.onDelete,
           ),
@@ -271,7 +272,12 @@ class _FormPageState extends State<FormPage> {
           // Kein faules Laden: Die Prüfung muss jedes Feld erreichen.
           return SingleChildScrollView(
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: EdgeInsets.fromLTRB(side, 8, side, 24),
+            padding: EdgeInsets.fromLTRB(
+              side,
+              8 + MediaQuery.paddingOf(context).top,
+              side,
+              24,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: widget.children,

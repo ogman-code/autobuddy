@@ -106,8 +106,8 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
         ? (Icons.pause_circle_rounded, l.recordingPaused, c.textMuted)
         : (Icons.radio_button_checked_rounded, l.recordingActive, c.good);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l.recordingTitle)),
+    return AppScaffold(
+      appBar: GlassAppBar(title: Text(l.recordingTitle)),
       body: PageBody(
         children: [
           if (vehicle != null)
@@ -116,20 +116,60 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
               textAlign: TextAlign.center,
               style: context.text.titleMedium!.copyWith(color: c.textMuted),
             ),
-          const SizedBox(height: 28),
-          Text(
-            fmt.distance(rec.isActive ? rec.distanceM : 0),
-            textAlign: TextAlign.center,
-            style: AppTheme.figures.copyWith(
-              fontSize: 76,
-              color: rec.isActive ? c.text : c.textMuted,
+          const SizedBox(height: 24),
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 290),
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: c.glass,
+                    border: Border.all(
+                      color: rec.isActive ? (color ?? c.accent) : c.line,
+                      width: 8,
+                    ),
+                    boxShadow: [
+                      if (rec.isActive)
+                        BoxShadow(
+                          color: (color ?? c.accent).withValues(alpha: .28),
+                          blurRadius: 48,
+                        ),
+                    ],
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(40),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            fmt.distance(rec.isActive ? rec.distanceM : 0),
+                            style: AppTheme.figures.copyWith(
+                              fontSize: 60,
+                              letterSpacing: -1.5,
+                              color: rec.isActive ? c.text : c.textMuted,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            fmt.duration(
+                              elapsed.isNegative ? Duration.zero : elapsed,
+                            ),
+                            style: AppTheme.figures.copyWith(
+                              fontSize: 24,
+                              color: c.textMuted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            fmt.duration(elapsed.isNegative ? Duration.zero : elapsed),
-            textAlign: TextAlign.center,
-            style: AppTheme.figures.copyWith(fontSize: 26, color: c.textMuted),
           ),
           const SizedBox(height: 16),
           if (icon != null)

@@ -21,6 +21,10 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.warning,
     required this.critical,
     required this.series,
+    required this.glass,
+    required this.glassEdge,
+    required this.glow,
+    required this.shadow,
   });
 
   final Color background;
@@ -36,9 +40,17 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color critical;
   final List<Color> series;
 
+  /// Durchscheinende Kartenfläche und ihre helle Kante.
+  final Color glass;
+  final Color glassEdge;
+
+  /// Lichtschein hinter dem Seiteninhalt.
+  final Color glow;
+  final Color shadow;
+
   static const dark = AppColors(
-    background: Color(0xFF0E1115),
-    panel: Color(0xFF171B21),
+    background: Color(0xFF090B0F),
+    panel: Color(0xFF15191F),
     panelRaised: Color(0xFF212832),
     line: Color(0xFF2B333E),
     text: Color(0xFFEEF1F5),
@@ -56,10 +68,14 @@ class AppColors extends ThemeExtension<AppColors> {
       Color(0xFFE24D8B),
       Color(0xFF0AAC23),
     ],
+    glass: Color(0x1C8FB0E0),
+    glassEdge: Color(0x1FB4CCF0),
+    glow: Color(0x4D2B62C4),
+    shadow: Color(0x80000000),
   );
 
   static const light = AppColors(
-    background: Color(0xFFF1F3F6),
+    background: Color(0xFFF2F4F8),
     panel: Color(0xFFFFFFFF),
     panelRaised: Color(0xFFE9EDF2),
     line: Color(0xFFD8DEE6),
@@ -78,6 +94,10 @@ class AppColors extends ThemeExtension<AppColors> {
       Color(0xFFEE7FAC),
       Color(0xFF008A17),
     ],
+    glass: Color(0xD9FFFFFF),
+    glassEdge: Color(0x0F1B2A44),
+    glow: Color(0x666FA3FF),
+    shadow: Color(0x291B2A44),
   );
 
   @override
@@ -102,16 +122,20 @@ class AppColors extends ThemeExtension<AppColors> {
       series: [
         for (var i = 0; i < series.length; i++) mix(series[i], other.series[i]),
       ],
+      glass: mix(glass, other.glass),
+      glassEdge: mix(glassEdge, other.glassEdge),
+      glow: mix(glow, other.glow),
+      shadow: mix(shadow, other.shadow),
     );
   }
 }
 
 abstract final class AppTheme {
-  static const radius = 18.0;
+  static const radius = 26.0;
 
-  /// Schmalschrift für Messwerte, mit gleich breiten Ziffern.
+  /// Schrift für Messwerte, mit gleich breiten Ziffern.
   static const figures = TextStyle(
-    fontFamily: 'BarlowCondensed',
+    fontFamily: 'Barlow',
     fontWeight: FontWeight.w600,
     fontFeatures: [FontFeature.tabularFigures()],
     height: 1.05,
@@ -156,8 +180,9 @@ abstract final class AppTheme {
         .copyWith(
           headlineMedium: TextStyle(
             fontFamily: 'Barlow',
-            fontSize: 28,
-            height: 1.15,
+            fontSize: 30,
+            height: 1.1,
+            letterSpacing: -.5,
             fontWeight: FontWeight.w700,
             color: c.text,
           ),
@@ -201,9 +226,7 @@ abstract final class AppTheme {
           ),
         )
         .apply(fontFamily: 'Barlow');
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(14),
-    );
+    const pill = StadiumBorder();
     return base.copyWith(
       extensions: [c],
       textTheme: text,
@@ -217,13 +240,14 @@ abstract final class AppTheme {
         titleTextStyle: text.titleLarge,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: c.panel,
+        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
-        height: 68,
+        indicatorColor: c.accent.withValues(alpha: .18),
+        height: 66,
         labelTextStyle: WidgetStateProperty.resolveWith(
           (s) => TextStyle(
             fontFamily: 'Barlow',
-            fontSize: 12.5,
+            fontSize: 11.5,
             fontWeight: s.contains(WidgetState.selected)
                 ? FontWeight.w600
                 : FontWeight.w500,
@@ -238,16 +262,17 @@ abstract final class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          minimumSize: const Size(64, 52),
-          shape: shape,
+          minimumSize: const Size(64, 54),
+          shape: pill,
           textStyle: text.labelLarge,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          minimumSize: const Size(64, 52),
-          shape: shape,
-          side: BorderSide(color: c.line),
+          minimumSize: const Size(64, 54),
+          shape: pill,
+          backgroundColor: c.glass,
+          side: BorderSide(color: c.glassEdge),
           foregroundColor: c.text,
           textStyle: text.labelLarge,
         ),
@@ -260,7 +285,7 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: c.panel,
+        fillColor: c.glass,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 16,
@@ -268,17 +293,18 @@ abstract final class AppTheme {
         labelStyle: TextStyle(color: c.textMuted),
         helperMaxLines: 3,
         errorMaxLines: 3,
-        border: _border(c.line),
-        enabledBorder: _border(c.line),
+        border: _border(c.glassEdge),
+        enabledBorder: _border(c.glassEdge),
         focusedBorder: _border(c.accent, 2),
         errorBorder: _border(c.critical),
         focusedErrorBorder: _border(c.critical, 2),
       ),
       chipTheme: base.chipTheme.copyWith(
-        backgroundColor: c.panel,
+        backgroundColor: c.glass,
         selectedColor: scheme.secondaryContainer,
-        side: BorderSide(color: c.line),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        side: BorderSide(color: c.glassEdge),
+        shape: pill,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 9),
         labelStyle: TextStyle(
           fontFamily: 'Barlow',
           fontSize: 14.5,
@@ -288,9 +314,16 @@ abstract final class AppTheme {
         showCheckmark: false,
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: c.background,
+        backgroundColor: c.panel,
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: c.panel,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: c.panel,
@@ -304,7 +337,7 @@ abstract final class AppTheme {
           fontSize: 15,
           color: c.background,
         ),
-        shape: shape,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
       dividerTheme: DividerThemeData(color: c.line, space: 1, thickness: 1),
     );
@@ -312,7 +345,7 @@ abstract final class AppTheme {
 
   static OutlineInputBorder _border(Color color, [double width = 1]) =>
       OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(18),
         borderSide: BorderSide(color: color, width: width),
       );
 }

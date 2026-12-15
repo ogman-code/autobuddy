@@ -9,18 +9,14 @@ import '../../../core/widgets/common.dart';
 import '../../garage/data/vehicle_repository.dart';
 import '../../garage/presentation/vehicle_image.dart';
 import '../../garage/presentation/vehicle_photo.dart';
-import '../../maintenance/data/maintenance_repository.dart';
-import '../../maintenance/domain/maintenance_schedule.dart';
-import '../../maintenance/presentation/maintenance_labels.dart';
 import '../../mileage/presentation/odometer_sheet.dart';
 import '../../settings/data/settings_controller.dart';
 
 /// Kopf des Dashboards: Das Fahrzeug füllt den Hintergrund bis unter die
 /// Statusleiste und läuft nach unten in die Seite aus.
 class VehicleHero extends ConsumerWidget {
-  const VehicleHero({super.key, required this.vehicle, required this.service});
+  const VehicleHero({super.key, required this.vehicle});
   final Vehicle vehicle;
-  final TaskWithDue? service;
 
   /// Auf dem Bild gilt in beiden Designs helle Schrift auf dunklem Verlauf.
   static const _onImage = Color(0xFFFFFFFF);
@@ -107,8 +103,7 @@ class VehicleHero extends ConsumerWidget {
                   ),
                 ),
                 _Odometer(vehicleId: vehicle.id),
-                if (service case final s?) _ServiceScale(service: s),
-                const SizedBox(height: 16),
+                const SizedBox(height: 20),
               ],
             ),
           ),
@@ -169,15 +164,15 @@ class _Title extends ConsumerWidget {
         if (vehicle.plate case final plate?) ...[
           const SizedBox(width: 12),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
             decoration: BoxDecoration(
               color: const Color(0x66000000),
-              border: Border.all(color: color, width: 1.5),
-              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: const Color(0x40FFFFFF)),
+              borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
               plate,
-              style: AppTheme.figures.copyWith(fontSize: 18, color: color),
+              style: AppTheme.figures.copyWith(fontSize: 15, color: color),
             ),
           ),
         ],
@@ -225,7 +220,8 @@ class _Odometer extends ConsumerWidget {
                   Text(
                     odo == null ? '–' : fmt.odometerValue(odo.estimatedM),
                     style: AppTheme.figures.copyWith(
-                      fontSize: 58,
+                      fontSize: 60,
+                      letterSpacing: -1.5,
                       color: c.text,
                     ),
                   ),
@@ -252,69 +248,4 @@ class _Odometer extends ConsumerWidget {
       ),
     );
   }
-}
-
-/// Verbrauchter Anteil des Wartungsintervalls als Skala.
-class _ServiceScale extends ConsumerWidget {
-  const _ServiceScale({required this.service});
-  final TaskWithDue service;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final progress = service.due.progress;
-    if (progress == null) return const SizedBox.shrink();
-    final c = context.colors;
-    final color = service.due.status == DueStatus.ok
-        ? c.accent
-        : statusColor(c, service.due.status);
-    return Padding(
-      padding: const EdgeInsets.only(top: 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            '${service.task.label(context.l)}: '
-            '${dueText(context.l, ref.watch(formattersProvider), service.due)}',
-            style: context.text.bodySmall!.copyWith(
-              color: color,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 8),
-          CustomPaint(
-            size: const Size(double.infinity, 14),
-            painter: _ScalePainter(progress, color, c.line),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ScalePainter extends CustomPainter {
-  const _ScalePainter(this.progress, this.color, this.track);
-  final double progress;
-  final Color color;
-  final Color track;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const ticks = 48;
-    for (var i = 0; i <= ticks; i++) {
-      final major = i % 12 == 0;
-      final x = 1.5 + (size.width - 3) * i / ticks;
-      canvas.drawLine(
-        Offset(x, major ? 1.5 : 5),
-        Offset(x, size.height - 1.5),
-        Paint()
-          ..color = i <= progress * ticks ? color : track
-          ..strokeWidth = 3
-          ..strokeCap = StrokeCap.round,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ScalePainter old) =>
-      old.progress != progress || old.color != color || old.track != track;
 }

@@ -29,6 +29,7 @@ Future<T?> pickOne<T>(
   required T selected,
 }) => showModalBottomSheet<T>(
   context: context,
+  useRootNavigator: true,
   isScrollControlled: true,
   useSafeArea: true,
   builder: (context) => SafeArea(
@@ -94,7 +95,7 @@ class ProfileScreen extends ConsumerWidget {
       String? value,
       required VoidCallback onTap,
     }) => ListTile(
-      leading: Icon(icon, color: context.colors.textMuted),
+      leading: IconBadge(icon),
       title: Text(title),
       trailing: value == null
           ? const Icon(Icons.chevron_right_rounded)
@@ -107,8 +108,8 @@ class ProfileScreen extends ConsumerWidget {
       onTap: onTap,
     );
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l.navProfile)),
+    return AppScaffold(
+      appBar: GlassAppBar(large: true, title: Text(l.navProfile)),
       body: PageBody(
         children: [
           const _AccountPanel(),
@@ -348,8 +349,8 @@ class _NotificationSettingsState
   Widget build(BuildContext context) {
     final l = context.l;
     final s = ref.watch(settingsProvider);
-    return Scaffold(
-      appBar: AppBar(title: Text(l.notifications)),
+    return AppScaffold(
+      appBar: GlassAppBar(title: Text(l.notifications)),
       body: PageBody(
         children: [
           if (_allowed == false) ...[
@@ -517,8 +518,8 @@ class PrivacyScreen extends ConsumerWidget {
     final signedIn = ref.watch(accountProvider).value != null;
     String days(int d) => l.daysCount(d);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l.privacy)),
+    return AppScaffold(
+      appBar: GlassAppBar(title: Text(l.privacy)),
       body: PageBody(
         children: [
           PanelGroup(
@@ -547,7 +548,7 @@ class PrivacyScreen extends ConsumerWidget {
                   },
                 ),
               ListTile(
-                leading: const Icon(Icons.location_off_rounded),
+                leading: const IconBadge(Icons.location_off_rounded),
                 title: Text(l.deleteRoutes),
                 onTap: () async {
                   if (!await confirmDelete(context) || !context.mounted) return;
@@ -564,7 +565,7 @@ class PrivacyScreen extends ConsumerWidget {
             children: [
               Builder(
                 builder: (context) => ListTile(
-                  leading: const Icon(Icons.save_alt_rounded),
+                  leading: const IconBadge(Icons.save_alt_rounded),
                   title: Text(l.backupCreate),
                   onTap: () => _backup(context, ref),
                 ),
@@ -572,7 +573,9 @@ class PrivacyScreen extends ConsumerWidget {
               // Mit Konto brächte der nächste Abgleich die alten Daten zurück.
               if (!signedIn)
                 ListTile(
-                  leading: const Icon(Icons.settings_backup_restore_rounded),
+                  leading: const IconBadge(
+                    Icons.settings_backup_restore_rounded,
+                  ),
                   title: Text(l.backupRestore),
                   onTap: () => _restore(context, ref),
                 ),
@@ -587,7 +590,7 @@ class PrivacyScreen extends ConsumerWidget {
             children: [
               Builder(
                 builder: (context) => ListTile(
-                  leading: const Icon(Icons.download_rounded),
+                  leading: const IconBadge(Icons.download_rounded),
                   title: Text(l.exportData),
                   onTap: () => _export(context, ref),
                 ),
@@ -596,7 +599,7 @@ class PrivacyScreen extends ConsumerWidget {
               // Abgleich brächte alles zurück. Dort gilt „Konto löschen“.
               if (!signedIn)
                 ListTile(
-                  leading: Icon(
+                  leading: IconBadge(
                     Icons.delete_forever_rounded,
                     color: c.critical,
                   ),
@@ -608,7 +611,10 @@ class PrivacyScreen extends ConsumerWidget {
                 )
               else
                 ListTile(
-                  leading: Icon(Icons.person_remove_rounded, color: c.critical),
+                  leading: IconBadge(
+                    Icons.person_remove_rounded,
+                    color: c.critical,
+                  ),
                   title: Text(
                     l.deleteAccount,
                     style: TextStyle(color: c.critical),
@@ -630,8 +636,8 @@ class LegalScreen extends StatelessWidget {
   final String document;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
+  Widget build(BuildContext context) => AppScaffold(
+    appBar: GlassAppBar(
       title: Text(
         document == 'terms' ? context.l.termsOfUse : context.l.privacyPolicy,
       ),

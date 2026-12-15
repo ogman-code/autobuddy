@@ -35,13 +35,15 @@ class CostsScreen extends ConsumerWidget {
     final vehicle = ref.watch(activeVehicleProvider);
     final expenses = ref.watch(allExpensesProvider);
     final v = vehicle.value;
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: GlassAppBar(
+        large: true,
         title: Text(l.navCosts),
         actions: [
           if (v != null)
-            IconButton(
-              icon: const Icon(Icons.add_rounded),
+            BarButton(
+              icon: Icons.add_rounded,
+              primary: true,
               tooltip: l.addExpense,
               onPressed: () => context.push('/expense/new'),
             ),
@@ -140,6 +142,7 @@ class _Costs extends ConsumerWidget {
     return PageBody(
       children: [
         Panel(
+          padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -147,7 +150,8 @@ class _Costs extends ConsumerWidget {
               Text(
                 fmt.money(thisMonth),
                 style: AppTheme.figures.copyWith(
-                  fontSize: 42,
+                  fontSize: 44,
+                  letterSpacing: -1,
                   color: context.colors.text,
                 ),
               ),
@@ -221,10 +225,7 @@ class _Costs extends ConsumerWidget {
             for (final e in all)
               ListTile(
                 onTap: () => context.push('/expense/${e.id}'),
-                leading: Icon(
-                  expenseIcon(e.entry.category),
-                  color: context.colors.textMuted,
-                ),
+                leading: IconBadge(expenseIcon(e.entry.category)),
                 title: Text(expenseLabel(l, e.entry.category)),
                 subtitle: Text(
                   [

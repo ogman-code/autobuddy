@@ -11,6 +11,7 @@ import '../../settings/data/settings_controller.dart';
 Future<void> showOdometerSheet(BuildContext context, String vehicleId) =>
     showModalBottomSheet(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => _OdometerSheet(vehicleId: vehicleId),

@@ -22,7 +22,9 @@ class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
+  Widget build(BuildContext context, WidgetRef ref) => AppScaffold(
+    // Das Fahrzeugbild läuft in die einfarbige Seite aus.
+    glow: false,
     body: switch (ref.watch(activeVehicleProvider)) {
       AsyncData(value: final v?) => VehicleDashboard(vehicle: v),
       AsyncData() => EmptyState(
@@ -95,9 +97,10 @@ class VehicleDashboard extends ConsumerWidget {
     final status = planned.isEmpty
         ? DueStatus.unplanned
         : planned.first.due.status;
+    void maintenance() => context.push('/vehicle/$id/maintenance');
 
     return PageBody(
-      header: VehicleHero(vehicle: vehicle, service: service),
+      header: VehicleHero(vehicle: vehicle),
       children: [
         const _RecordButton(),
         if (pending > 0) ...[
@@ -106,7 +109,7 @@ class VehicleDashboard extends ConsumerWidget {
             onTap: () => context.go('/trips'),
             child: Row(
               children: [
-                Icon(Icons.help_rounded, color: c.warning),
+                IconBadge(Icons.help_rounded, color: c.warning),
                 const SizedBox(width: 12),
                 Expanded(child: Text(l.pendingTripsBanner(pending))),
                 Icon(Icons.chevron_right_rounded, color: c.textMuted),
@@ -115,18 +118,41 @@ class VehicleDashboard extends ConsumerWidget {
           ),
         ],
         const SizedBox(height: 12),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: _Figure(label: l.today, value: fmt.distance(today)),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _Figure(label: l.thisMonth, value: fmt.distance(month)),
-              ),
-            ],
+        _TileRow(
+          _Tile(label: l.today, value: fmt.distance(today)),
+          _Tile(label: l.thisMonth, value: fmt.distance(month)),
+        ),
+        SectionTitle(l.maintenance),
+        _TileRow(
+          _Tile(
+            leading: RingIcon(
+              icon: service == null
+                  ? Icons.build_rounded
+                  : maintenanceIcon(service.type),
+              color: service == null
+                  ? c.textMuted
+                  : statusColor(c, service.due.status),
+              progress: service?.due.progress,
+            ),
+            label: service?.task.label(l) ?? l.nextService,
+            value: service == null
+                ? l.notPlanned
+                : dueText(l, fmt, service.due),
+            figure: false,
+            onTap: maintenance,
+          ),
+          _Tile(
+            leading: RingIcon(
+              icon: Icons.verified_rounded,
+              color: tuv == null ? c.textMuted : statusColor(c, tuv.due.status),
+              progress: tuv?.due.progress,
+            ),
+            label: l.nextTuv,
+            value: tuv?.due.dueDate == null
+                ? l.notPlanned
+                : dueText(l, fmt, tuv!.due),
+            figure: false,
+            onTap: maintenance,
           ),
         ),
         const SizedBox(height: 12),
@@ -136,51 +162,23 @@ class VehicleDashboard extends ConsumerWidget {
               icon: statusIcon(status),
               iconColor: statusColor(c, status),
               label: l.vehicleStatus,
-              value: planned.isEmpty ? l.notPlanned : statusLabel(l, status),
-              onTap: () => context.push('/vehicle/$id/maintenance'),
-            ),
-            _Line(
-              icon: service == null
-                  ? Icons.build_rounded
-                  : maintenanceIcon(service.type),
-              iconColor: service == null
-                  ? c.textMuted
-                  : statusColor(c, service.due.status),
-              label: service?.task.label(l) ?? l.nextService,
-              value: service == null
+              value: planned.isEmpty
                   ? l.notPlanned
-                  : dueText(l, fmt, service.due),
-              onTap: () => context.push('/vehicle/$id/maintenance'),
+                  : open > 0
+                  ? '${statusLabel(l, status)} · ${l.openTasks}: $open'
+                  : statusLabel(l, status),
+              onTap: maintenance,
             ),
-            _Line(
-              icon: Icons.verified_rounded,
-              iconColor: tuv == null
-                  ? c.textMuted
-                  : statusColor(c, tuv.due.status),
-              label: l.nextTuv,
-              value: tuv?.due.dueDate == null
-                  ? l.notPlanned
-                  : dueText(l, fmt, tuv!.due),
-              onTap: () => context.push('/vehicle/$id/maintenance'),
-            ),
-            if (open > 0)
-              _Line(
-                icon: Icons.checklist_rounded,
-                iconColor: c.warning,
-                label: l.openTasks,
-                value: '$open',
-                onTap: () => context.push('/vehicle/$id/maintenance'),
-              ),
             _Line(
               icon: Icons.receipt_long_rounded,
-              iconColor: c.textMuted,
+              iconColor: c.accent,
               label: l.monthlyCosts,
               value: fmt.money(costs),
               onTap: () => context.go('/costs'),
             ),
             _Line(
               icon: Icons.route_rounded,
-              iconColor: c.textMuted,
+              iconColor: c.accent,
               label: l.lastTrip,
               value: trips.isEmpty
                   ? l.noTripYet
@@ -235,31 +233,75 @@ class _TrackingLine extends ConsumerWidget {
   }
 }
 
-class _Figure extends StatelessWidget {
-  const _Figure({required this.label, required this.value});
-  final String label;
-  final String value;
+/// Zwei Kacheln nebeneinander, bei sehr großer Schrift untereinander.
+class _TileRow extends StatelessWidget {
+  const _TileRow(this.first, this.second);
+  final Widget first;
+  final Widget second;
 
   @override
-  Widget build(BuildContext context) => Panel(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(label, style: context.text.bodySmall),
-        const SizedBox(height: 4),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: Text(
-            value,
-            style: AppTheme.figures.copyWith(
-              fontSize: 28,
-              color: context.colors.text,
-            ),
-          ),
-        ),
-      ],
+  Widget build(BuildContext context) {
+    if (MediaQuery.textScalerOf(context).scale(10) > 13) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [first, const SizedBox(height: 12), second],
+      );
+    }
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: first),
+          const SizedBox(width: 12),
+          Expanded(child: second),
+        ],
+      ),
+    );
+  }
+}
+
+class _Tile extends StatelessWidget {
+  const _Tile({
+    required this.label,
+    required this.value,
+    this.leading,
+    this.figure = true,
+    this.onTap,
+  });
+  final String label;
+  final String value;
+  final Widget? leading;
+
+  /// Große Zahl statt Text, der umbrechen darf.
+  final bool figure;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Panel(
+      onTap: onTap,
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (leading != null) ...[leading!, const SizedBox(height: 16)],
+          Text(label, style: context.text.bodySmall),
+          const SizedBox(height: 4),
+          if (figure)
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                value,
+                style: AppTheme.figures.copyWith(
+                  fontSize: 28,
+                  color: context.colors.text,
+                ),
+              ),
+            )
+          else
+            Text(value, style: context.text.titleMedium),
+        ],
+      ),
     ),
   );
 }
@@ -286,7 +328,7 @@ class _Line extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
         child: Row(
           children: [
-            Icon(icon, size: 22, color: iconColor),
+            IconBadge(icon, color: iconColor),
             const SizedBox(width: 14),
             Expanded(
               child: Column(

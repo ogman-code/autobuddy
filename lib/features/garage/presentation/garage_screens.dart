@@ -40,12 +40,14 @@ class GarageScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
     final active = ref.watch(activeVehicleProvider).value?.id;
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: GlassAppBar(
+        large: true,
         title: Text(l.navGarage),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.add_rounded),
+          BarButton(
+            icon: Icons.add_rounded,
+            primary: true,
             tooltip: l.addVehicle,
             onPressed: () => context.push('/vehicle/new'),
           ),
@@ -104,9 +106,9 @@ class _VehicleCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AspectRatio(aspectRatio: 2.4, child: VehicleImage(vehicle: vehicle)),
+          AspectRatio(aspectRatio: 1.9, child: VehicleImage(vehicle: vehicle)),
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -160,7 +162,7 @@ class VehicleDetailScreen extends ConsumerWidget {
     final l = context.l;
     final vehicle = ref.watch(vehicleByIdProvider(id)).value;
     if (vehicle == null) {
-      return Scaffold(appBar: AppBar(), body: const SkeletonList());
+      return AppScaffold(appBar: GlassAppBar(), body: const SkeletonList());
     }
     final fmt = ref.watch(formattersProvider);
     final odo = ref.watch(odometerProvider(id));
@@ -190,12 +192,12 @@ class VehicleDetailScreen extends ConsumerWidget {
       ),
     );
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: GlassAppBar(
         title: Text(vehicle.displayName),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.edit_rounded),
+          BarButton(
+            icon: Icons.edit_rounded,
             tooltip: l.editVehicle,
             onPressed: () => context.push('/vehicle/$id/edit'),
           ),
@@ -252,14 +254,14 @@ class VehicleDetailScreen extends ConsumerWidget {
           PanelGroup(
             children: [
               ListTile(
-                leading: const Icon(Icons.build_rounded),
+                leading: const IconBadge(Icons.build_rounded),
                 title: Text(l.maintenance),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => context.push('/vehicle/$id/maintenance'),
               ),
               if (!active)
                 ListTile(
-                  leading: const Icon(Icons.radio_button_off_rounded),
+                  leading: const IconBadge(Icons.radio_button_off_rounded),
                   title: Text(l.selectVehicle),
                   onTap: () =>
                       ref.read(settingsProvider.notifier).selectVehicle(id),

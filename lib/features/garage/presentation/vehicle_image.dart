@@ -267,6 +267,7 @@ Future<String?> choosePhoto(
   final store = ref.read(photoStoreProvider);
   final choice = await showModalBottomSheet<String>(
     context: context,
+    useRootNavigator: true,
     builder: (context) => SafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,

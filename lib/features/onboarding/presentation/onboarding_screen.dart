@@ -61,15 +61,11 @@ class _OnboardingState extends ConsumerState<OnboardingScreen> {
         ),
       ),
       (l.onbTitle2, l.onbBody2, const _CountingExample()),
-      (
-        l.onbTitle3,
-        l.onbBody3,
-        Icon(Icons.lock_rounded, size: 112, color: c.accent),
-      ),
+      (l.onbTitle3, l.onbBody3, const IconBadge(Icons.lock_rounded, size: 168)),
     ];
     final last = _page == pages.length - 1;
 
-    return Scaffold(
+    return AppScaffold(
       body: SafeArea(
         child: Column(
           children: [

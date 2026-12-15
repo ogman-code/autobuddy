@@ -28,12 +28,13 @@ class MaintenanceScreen extends ConsumerWidget {
         ref.watch(maintenanceRecordsProvider(vehicleId)).value ?? const [];
     void add() => context.push('/maintenance/new?vehicle=$vehicleId');
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: GlassAppBar(
         title: Text(l.maintenance),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.add_rounded),
+          BarButton(
+            icon: Icons.add_rounded,
+            primary: true,
             tooltip: l.addTask,
             onPressed: add,
           ),
@@ -53,58 +54,56 @@ class MaintenanceScreen extends ConsumerWidget {
                     padding: const EdgeInsets.only(bottom: 12),
                     child: Panel(
                       onTap: () => context.push('/maintenance/${t.task.id}'),
-                      padding: const EdgeInsets.fromLTRB(16, 14, 8, 6),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Row(
                             children: [
-                              Icon(maintenanceIcon(t.type), color: c.textMuted),
-                              const SizedBox(width: 12),
+                              ExcludeSemantics(
+                                child: RingIcon(
+                                  icon: maintenanceIcon(t.type),
+                                  color: statusColor(c, t.due.status),
+                                  progress: t.due.progress,
+                                  size: 56,
+                                ),
+                              ),
+                              const SizedBox(width: 16),
                               Expanded(
-                                child: Text(
-                                  t.task.label(l),
-                                  style: context.text.titleMedium,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      t.task.label(l),
+                                      style: context.text.titleMedium,
+                                    ),
+                                    const SizedBox(height: 4),
+                                    StatusTag(
+                                      icon: statusIcon(t.due.status),
+                                      label:
+                                          t.due.status == DueStatus.unplanned ||
+                                              t.due.status == DueStatus.overdue
+                                          ? dueText(l, fmt, t.due)
+                                          : '${statusLabel(l, t.due.status)} · ${dueText(l, fmt, t.due)}',
+                                      color: statusColor(c, t.due.status),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 8),
-                          StatusTag(
-                            icon: statusIcon(t.due.status),
-                            label:
-                                t.due.status == DueStatus.unplanned ||
-                                    t.due.status == DueStatus.overdue
-                                ? dueText(l, fmt, t.due)
-                                : '${statusLabel(l, t.due.status)} · ${dueText(l, fmt, t.due)}',
-                            color: statusColor(c, t.due.status),
-                          ),
-                          if (t.due.progress case final p?)
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(0, 12, 8, 4),
-                              child: ExcludeSemantics(
-                                child: LinearProgressIndicator(
-                                  value: p,
-                                  minHeight: 6,
-                                  borderRadius: BorderRadius.circular(3),
-                                  color: t.due.status == DueStatus.ok
-                                      ? c.accent
-                                      : statusColor(c, t.due.status),
-                                  backgroundColor: c.line,
-                                ),
-                              ),
+                          const SizedBox(height: 14),
+                          OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(64, 46),
                             ),
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: TextButton(
-                              onPressed: () => showModalBottomSheet<void>(
-                                context: context,
-                                isScrollControlled: true,
-                                useSafeArea: true,
-                                builder: (_) => _CompleteSheet(task: t.task),
-                              ),
-                              child: Text(l.markDone),
+                            onPressed: () => showModalBottomSheet<void>(
+                              context: context,
+                              useRootNavigator: true,
+                              isScrollControlled: true,
+                              useSafeArea: true,
+                              builder: (_) => _CompleteSheet(task: t.task),
                             ),
+                            child: Text(l.markDone),
                           ),
                         ],
                       ),
@@ -116,9 +115,8 @@ class MaintenanceScreen extends ConsumerWidget {
                     children: [
                       for (final r in records)
                         ListTile(
-                          leading: Icon(
+                          leading: IconBadge(
                             maintenanceIcon(MaintenanceType.parse(r.type)),
-                            color: c.textMuted,
                           ),
                           title: Text(
                             r.title ??
