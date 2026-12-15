@@ -1956,6 +1956,60 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Open-Source-Lizenzen'**
   String get licenses;
+
+  /// No description provided for @backup.
+  ///
+  /// In de, this message translates to:
+  /// **'Sicherung'**
+  String get backup;
+
+  /// No description provided for @backupHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Speichere die Datei außerhalb des Handys, zum Beispiel in Google Drive oder iCloud. Sie ist nicht verschlüsselt und enthält auch Kennzeichen und FIN. GPS-Verläufe sind nicht dabei.'**
+  String get backupHint;
+
+  /// No description provided for @backupCreate.
+  ///
+  /// In de, this message translates to:
+  /// **'Sicherung erstellen'**
+  String get backupCreate;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In de, this message translates to:
+  /// **'Sicherung wiederherstellen'**
+  String get backupRestore;
+
+  /// No description provided for @backupRestoreBody.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Daten auf diesem Gerät werden durch den Inhalt der Sicherung ersetzt.'**
+  String get backupRestoreBody;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In de, this message translates to:
+  /// **'Sicherung wiederhergestellt'**
+  String get backupRestored;
+
+  /// No description provided for @backupInvalid.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Datei ist keine gültige AutoBuddy-Sicherung. Deine Daten sind unverändert.'**
+  String get backupInvalid;
+
+  /// No description provided for @backupNewer.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Sicherung stammt aus einer neueren App-Version. Bitte aktualisiere AutoBuddy.'**
+  String get backupNewer;
+
+  /// No description provided for @backupRecording.
+  ///
+  /// In de, this message translates to:
+  /// **'Beende zuerst die laufende Fahrt.'**
+  String get backupRecording;
 }
 
 class _AppLocalizationsDelegate

@@ -2,13 +2,13 @@
 
 Stand: 15.12.2026, Version 0.1.0
 
-Phase 1 und 2 sind umgesetzt, aus Phase 3 der Tracking-Kern und die GPS-Aufzeichnung nach manuellem Start. **Die App ist nicht produktionsreif:** Sie lief noch auf keinem echten Gerät und noch nie gegen ein echtes Supabase-Projekt.
+Phase 1 und 2 sind umgesetzt, aus Phase 3 der Tracking-Kern und die GPS-Aufzeichnung nach manuellem Start. **Die App ist nicht produktionsreif:** Sie lief bisher nur als Vorschau unter Windows, noch auf keinem Handy und noch nie gegen ein echtes Supabase-Projekt.
 
 ## Geprüft
 
 | Was | Wie |
 |---|---|
-| 103 Flutter-Tests | Logik, lokale Datenbank, Sync, Aufzeichnung, Nutzerabläufe, große Schrift auf kleinem Display in 6 Sprachen |
+| 107 Flutter-Tests | Logik, lokale Datenbank, Sicherung, Sync, Aufzeichnung, Nutzerabläufe, große Schrift auf kleinem Display in 6 Sprachen |
 | 18 Datenbanktests | Migration und Zugriffsrechte auf PostgreSQL (PGlite) |
 | `flutter analyze` | keine Befunde |
 | Edge Function `delete-account` | nur Typprüfung, nicht ausgeführt |
@@ -35,7 +35,7 @@ Phase 1 und 2 sind umgesetzt, aus Phase 3 der Tracking-Kern und die GPS-Aufzeich
 - GPS-Aufzeichnung bei gesperrtem Bildschirm, Genauigkeit gegen den Tacho, Akkuverbrauch
 - Verhalten unter Akku-Sparmodi, besonders Samsung, Xiaomi, Huawei
 - Zustellung der Erinnerungen, auch nach einem Neustart
-- Kamera und Fotoauswahl, Teilen des Datenexports
+- Kamera und Fotoauswahl, Teilen von Datenexport und Sicherung, Auswahl der Sicherungsdatei
 - Rücksprung aus E-Mail-Links und Anmeldung mit Apple und Google
 - Kompletter iOS-Build (unter Windows nicht möglich)
 

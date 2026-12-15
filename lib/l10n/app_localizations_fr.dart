@@ -1022,4 +1022,35 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get licenses => 'Licences open source';
+
+  @override
+  String get backup => 'Sauvegarde';
+
+  @override
+  String get backupHint =>
+      'Conserve le fichier hors du téléphone, par exemple sur Google Drive ou iCloud. Il n\'est pas chiffré et contient l\'immatriculation et le VIN. Les itinéraires GPS n\'y figurent pas.';
+
+  @override
+  String get backupCreate => 'Créer une sauvegarde';
+
+  @override
+  String get backupRestore => 'Restaurer une sauvegarde';
+
+  @override
+  String get backupRestoreBody =>
+      'Toutes les données de cet appareil seront remplacées par le contenu de la sauvegarde.';
+
+  @override
+  String get backupRestored => 'Sauvegarde restaurée';
+
+  @override
+  String get backupInvalid =>
+      'Ce fichier n\'est pas une sauvegarde AutoBuddy valide. Tes données sont inchangées.';
+
+  @override
+  String get backupNewer =>
+      'Cette sauvegarde provient d\'une version plus récente. Mets AutoBuddy à jour.';
+
+  @override
+  String get backupRecording => 'Termine d\'abord le trajet en cours.';
 }

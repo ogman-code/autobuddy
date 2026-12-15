@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:file_selector/file_selector.dart' hide XFile;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,6 +16,8 @@ import '../../auth/presentation/auth_screens.dart';
 import '../../garage/presentation/vehicle_photo.dart';
 import '../../notifications/data/notification_service.dart';
 import '../../notifications/domain/reminder_planner.dart';
+import '../../tracking/data/trip_recorder.dart';
+import '../data/backup_service.dart';
 import '../data/data_export.dart';
 import '../data/settings_controller.dart';
 
@@ -414,6 +417,71 @@ class PrivacyScreen extends ConsumerWidget {
     });
   }
 
+  Future<void> _backup(BuildContext context, WidgetRef ref) async {
+    final box = context.findRenderObject() as RenderBox?;
+    final day = ref.read(clockProvider)().toIso8601String().substring(0, 10);
+    await guarded(context, () async {
+      final bytes = await ref.read(backupServiceProvider).create();
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile.fromData(bytes, mimeType: 'application/json')],
+          fileNameOverrides: ['autobuddy-sicherung-$day.json'],
+          sharePositionOrigin: box == null
+              ? null
+              : box.localToGlobal(Offset.zero) & const Size(1, 1),
+        ),
+      );
+    });
+  }
+
+  Future<void> _restore(BuildContext context, WidgetRef ref) async {
+    final l = context.l;
+    if (ref.read(tripRecorderProvider).isActive) {
+      return showMessage(context, l.backupRecording);
+    }
+    try {
+      final file = await openFile(
+        acceptedTypeGroups: const [
+          XTypeGroup(
+            label: 'AutoBuddy',
+            extensions: ['json'],
+            // Cloud-Ablagen melden JSON oft nur als allgemeine Datei.
+            mimeTypes: [
+              'application/json',
+              'application/octet-stream',
+              'text/plain',
+            ],
+            uniformTypeIdentifiers: ['public.json'],
+          ),
+        ],
+      );
+      if (file == null || !context.mounted) return;
+      if (!await confirm(
+        context,
+        title: l.backupRestore,
+        body: l.backupRestoreBody,
+        action: l.backupRestore,
+      )) {
+        return;
+      }
+      await ref.read(backupServiceProvider).restore(await file.readAsBytes());
+      await ref.read(settingsProvider.notifier).reload();
+      if (!context.mounted) return;
+      showMessage(context, l.backupRestored);
+      context.go('/home');
+    } on BackupException catch (e) {
+      if (!context.mounted) return;
+      showMessage(
+        context,
+        e.problem == BackupProblem.newerVersion
+            ? l.backupNewer
+            : l.backupInvalid,
+      );
+    } catch (_) {
+      if (context.mounted) showMessage(context, l.errorGeneric);
+    }
+  }
+
   Future<void> _deleteLocal(BuildContext context, WidgetRef ref) async {
     if (!await confirmDelete(context) || !context.mounted) return;
     final ok = await guarded(context, () => wipeLocalData(ref));
@@ -490,6 +558,29 @@ class PrivacyScreen extends ConsumerWidget {
                 },
               ),
             ],
+          ),
+          SectionTitle(l.backup),
+          PanelGroup(
+            children: [
+              Builder(
+                builder: (context) => ListTile(
+                  leading: const Icon(Icons.save_alt_rounded),
+                  title: Text(l.backupCreate),
+                  onTap: () => _backup(context, ref),
+                ),
+              ),
+              // Mit Konto brächte der nächste Abgleich die alten Daten zurück.
+              if (!signedIn)
+                ListTile(
+                  leading: const Icon(Icons.settings_backup_restore_rounded),
+                  title: Text(l.backupRestore),
+                  onTap: () => _restore(context, ref),
+                ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+            child: Text(l.backupHint, style: context.text.bodySmall),
           ),
           const SizedBox(height: 20),
           PanelGroup(

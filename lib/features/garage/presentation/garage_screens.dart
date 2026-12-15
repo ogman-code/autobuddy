@@ -13,7 +13,7 @@ import '../../mileage/domain/odometer_calculator.dart';
 import '../../mileage/presentation/odometer_sheet.dart';
 import '../../settings/data/settings_controller.dart';
 import '../data/vehicle_repository.dart';
-import 'vehicle_photo.dart';
+import 'vehicle_image.dart';
 
 String fuelLabel(AppLocalizations l, FuelType f) => switch (f) {
   FuelType.petrol => l.fuelPetrol,
@@ -104,11 +104,7 @@ class _VehicleCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (vehicle.photoFile != null)
-            AspectRatio(
-              aspectRatio: 2.4,
-              child: VehiclePhoto(name: vehicle.photoFile),
-            ),
+          AspectRatio(aspectRatio: 2.4, child: VehicleImage(vehicle: vehicle)),
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -207,17 +203,16 @@ class VehicleDetailScreen extends ConsumerWidget {
       ),
       body: PageBody(
         children: [
-          if (vehicle.photoFile != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(AppTheme.radius),
-                child: AspectRatio(
-                  aspectRatio: 1.9,
-                  child: VehiclePhoto(name: vehicle.photoFile),
-                ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(AppTheme.radius),
+              child: AspectRatio(
+                aspectRatio: 1.9,
+                child: VehicleImage(vehicle: vehicle),
               ),
             ),
+          ),
           Panel(
             onTap: () => showOdometerSheet(context, id),
             child: Column(

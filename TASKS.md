@@ -16,12 +16,13 @@
 ## Phase 2: MVP
 
 - [x] Garage mit mehreren Fahrzeugen, Fahrzeugprofil
-- [x] Dashboard
+- [x] Dashboard mit Fahrzeugbild als Hintergrund (eigenes Foto oder Zeichnung in Wagenfarbe)
 - [x] Kilometerstand, Korrektur, Historie
 - [x] Wartungen nach Datum, Strecke oder beidem, Historie
 - [x] Kosten, wiederkehrende Kosten, Tank- und Ladebuch, Verbrauch, Diagramme
 - [x] Manuelles Fahrtenbuch mit Filter, Monats- und Jahressumme
 - [x] Lokale Speicherung, Datenexport (JSON), Datenlöschung
+- [x] Sichern und Wiederherstellen per Datei, mit Fotos, ohne GPS-Verläufe
 - [~] Fahrzeugfoto (Kamera nur auf dem Gerät prüfbar)
 - [~] Lokale Erinnerungen (Planung getestet, Zustellung nur auf dem Gerät prüfbar)
 

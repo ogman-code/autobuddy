@@ -1012,4 +1012,35 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get licenses => 'Açık kaynak lisansları';
+
+  @override
+  String get backup => 'Yedekleme';
+
+  @override
+  String get backupHint =>
+      'Dosyayı telefonun dışında, örneğin Google Drive veya iCloud\'da sakla. Şifreli değildir; plaka ve şasi numarasını içerir. GPS rotaları dahil değildir.';
+
+  @override
+  String get backupCreate => 'Yedek oluştur';
+
+  @override
+  String get backupRestore => 'Yedeği geri yükle';
+
+  @override
+  String get backupRestoreBody =>
+      'Bu cihazdaki tüm veriler yedeğin içeriğiyle değiştirilecek.';
+
+  @override
+  String get backupRestored => 'Yedek geri yüklendi';
+
+  @override
+  String get backupInvalid =>
+      'Bu dosya geçerli bir AutoBuddy yedeği değil. Verilerin değişmedi.';
+
+  @override
+  String get backupNewer =>
+      'Bu yedek daha yeni bir sürümle oluşturulmuş. Lütfen AutoBuddy\'yi güncelle.';
+
+  @override
+  String get backupRecording => 'Önce devam eden sürüşü bitir.';
 }

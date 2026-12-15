@@ -2,7 +2,6 @@ import 'package:drift/drift.dart' show Value;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/database/app_database.dart';
@@ -15,6 +14,7 @@ import '../../maintenance/domain/maintenance_schedule.dart';
 import '../../settings/data/settings_controller.dart';
 import '../data/vehicle_repository.dart';
 import 'garage_screens.dart';
+import 'vehicle_image.dart';
 import 'vehicle_photo.dart';
 
 class VehicleFormScreen extends ConsumerStatefulWidget {
@@ -76,39 +76,9 @@ class _VehicleFormState extends ConsumerState<VehicleFormScreen> {
   }
 
   Future<void> _pickPhoto() async {
-    final l = context.l;
-    final choice = await showModalBottomSheet<String>(
-      context: context,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final (value, icon, label) in [
-              ('camera', Icons.photo_camera_rounded, l.photoCamera),
-              ('gallery', Icons.photo_library_rounded, l.photoGallery),
-              if (_photo != null)
-                ('remove', Icons.delete_outline_rounded, l.photoRemove),
-            ])
-              ListTile(
-                leading: Icon(icon),
-                title: Text(label),
-                onTap: () => Navigator.pop(context, value),
-              ),
-          ],
-        ),
-      ),
-    );
-    if (choice == null || !mounted) return;
-    if (choice == 'remove') return setState(() => _photo = null);
-    try {
-      final name = await ref
-          .read(photoStoreProvider)
-          .pick(choice == 'camera' ? ImageSource.camera : ImageSource.gallery);
-      if (name != null && mounted) setState(() => _photo = name);
-    } on PlatformException {
-      // Zugriff verweigert oder keine Kamera vorhanden.
-      if (mounted) showMessage(context, l.errorGeneric);
-    }
+    final picked = await choosePhoto(context, ref, canRemove: _photo != null);
+    if (picked == null || !mounted) return;
+    setState(() => _photo = picked.isEmpty ? null : picked);
   }
 
   Future<void> _save() async {

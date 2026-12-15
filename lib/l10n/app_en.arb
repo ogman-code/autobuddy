@@ -308,5 +308,14 @@
   "syncRunning": "Syncing …",
   "syncFailed": "Sync failed. We'll try again.",
   "syncNever": "Not synced yet",
-  "licenses": "Open-source licences"
+  "licenses": "Open-source licences",
+  "backup": "Backup",
+  "backupHint": "Keep the file somewhere other than this phone, such as Google Drive or iCloud. It is not encrypted and includes your plate and VIN. GPS routes are not included.",
+  "backupCreate": "Create backup",
+  "backupRestore": "Restore backup",
+  "backupRestoreBody": "All data on this device will be replaced by the contents of the backup.",
+  "backupRestored": "Backup restored",
+  "backupInvalid": "This file is not a valid AutoBuddy backup. Your data is unchanged.",
+  "backupNewer": "This backup was made with a newer version. Please update AutoBuddy.",
+  "backupRecording": "End the current trip first."
 }

@@ -1023,4 +1023,35 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get licenses => 'Open-Source-Lizenzen';
+
+  @override
+  String get backup => 'Sicherung';
+
+  @override
+  String get backupHint =>
+      'Speichere die Datei außerhalb des Handys, zum Beispiel in Google Drive oder iCloud. Sie ist nicht verschlüsselt und enthält auch Kennzeichen und FIN. GPS-Verläufe sind nicht dabei.';
+
+  @override
+  String get backupCreate => 'Sicherung erstellen';
+
+  @override
+  String get backupRestore => 'Sicherung wiederherstellen';
+
+  @override
+  String get backupRestoreBody =>
+      'Alle Daten auf diesem Gerät werden durch den Inhalt der Sicherung ersetzt.';
+
+  @override
+  String get backupRestored => 'Sicherung wiederhergestellt';
+
+  @override
+  String get backupInvalid =>
+      'Diese Datei ist keine gültige AutoBuddy-Sicherung. Deine Daten sind unverändert.';
+
+  @override
+  String get backupNewer =>
+      'Die Sicherung stammt aus einer neueren App-Version. Bitte aktualisiere AutoBuddy.';
+
+  @override
+  String get backupRecording => 'Beende zuerst die laufende Fahrt.';
 }

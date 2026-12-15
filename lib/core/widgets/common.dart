@@ -219,8 +219,16 @@ class _SkeletonListState extends State<SkeletonList>
 
 /// Begrenzt die Zeilenlänge auf Tablets und im Querformat.
 class PageBody extends StatelessWidget {
-  const PageBody({super.key, required this.children, this.bottom = 32});
+  const PageBody({
+    super.key,
+    required this.children,
+    this.bottom = 32,
+    this.header,
+  });
   final List<Widget> children;
+
+  /// Randloser Kopf, der mit der Seite scrollt.
+  final Widget? header;
   final double bottom;
 
   @override
@@ -229,13 +237,18 @@ class PageBody extends StatelessWidget {
       final side = box.maxWidth > 672 ? (box.maxWidth - 640) / 2 : 16.0;
       return ListView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        padding: EdgeInsets.fromLTRB(
-          side,
-          8,
-          side,
-          bottom + MediaQuery.paddingOf(context).bottom,
+        padding: EdgeInsets.only(
+          top: header == null ? 8 : 0,
+          bottom: bottom + MediaQuery.paddingOf(context).bottom,
         ),
-        children: children,
+        children: [
+          ?header,
+          for (final child in children)
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: side),
+              child: child,
+            ),
+        ],
       );
     },
   );

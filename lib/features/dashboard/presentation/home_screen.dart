@@ -9,41 +9,36 @@ import '../../../core/widgets/common.dart';
 import '../../expenses/data/expense_repository.dart';
 import '../../expenses/domain/expense_stats.dart';
 import '../../garage/data/vehicle_repository.dart';
-import '../../garage/presentation/vehicle_photo.dart';
 import '../../maintenance/data/maintenance_repository.dart';
 import '../../maintenance/domain/maintenance_schedule.dart';
 import '../../maintenance/presentation/maintenance_labels.dart';
 import '../../mileage/domain/odometer_calculator.dart';
-import '../../mileage/presentation/odometer_sheet.dart';
 import '../../settings/data/settings_controller.dart';
 import '../../tracking/data/trip_recorder.dart';
 import '../../trips/data/trip_repository.dart';
-import 'cluster_gauge.dart';
+import 'vehicle_hero.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    body: SafeArea(
-      bottom: false,
-      child: switch (ref.watch(activeVehicleProvider)) {
-        AsyncData(value: final v?) => VehicleDashboard(vehicle: v),
-        AsyncData() => EmptyState(
-          icon: Icons.garage_rounded,
-          title: context.l.garageEmptyTitle,
-          body: context.l.garageEmptyBody,
-          action: FilledButton(
-            onPressed: () => context.push('/vehicle/new'),
-            child: Text(context.l.addVehicle),
-          ),
+    body: switch (ref.watch(activeVehicleProvider)) {
+      AsyncData(value: final v?) => VehicleDashboard(vehicle: v),
+      AsyncData() => EmptyState(
+        icon: Icons.garage_rounded,
+        title: context.l.garageEmptyTitle,
+        body: context.l.garageEmptyBody,
+        action: FilledButton(
+          onPressed: () => context.push('/vehicle/new'),
+          child: Text(context.l.addVehicle),
         ),
-        AsyncError() => ErrorState(
-          onRetry: () => ref.invalidate(vehiclesProvider),
-        ),
-        _ => const SkeletonList(),
-      },
-    ),
+      ),
+      AsyncError() => ErrorState(
+        onRetry: () => ref.invalidate(vehiclesProvider),
+      ),
+      _ => const SafeArea(child: SkeletonList()),
+    },
   );
 }
 
@@ -102,22 +97,8 @@ class VehicleDashboard extends ConsumerWidget {
         : planned.first.due.status;
 
     return PageBody(
+      header: VehicleHero(vehicle: vehicle, service: service),
       children: [
-        _Header(vehicle: vehicle),
-        const SizedBox(height: 8),
-        if (vehicle.photoFile != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(AppTheme.radius),
-              child: AspectRatio(
-                aspectRatio: 2.1,
-                child: VehiclePhoto(name: vehicle.photoFile),
-              ),
-            ),
-          ),
-        _OdometerCluster(vehicle: vehicle, service: service),
-        const SizedBox(height: 12),
         const _RecordButton(),
         if (pending > 0) ...[
           const SizedBox(height: 12),
@@ -211,148 +192,6 @@ class VehicleDashboard extends ConsumerWidget {
           ],
         ),
       ],
-    );
-  }
-}
-
-class _Header extends ConsumerWidget {
-  const _Header({required this.vehicle});
-  final Vehicle vehicle;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final all = ref.watch(vehiclesProvider).value ?? const [];
-    final title = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Flexible(
-          child: Text(
-            vehicle.displayName,
-            style: context.text.headlineMedium,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        if (all.length > 1)
-          Icon(Icons.expand_more_rounded, color: context.colors.textMuted),
-      ],
-    );
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 8, 4, 4),
-      child: Row(
-        children: [
-          Expanded(
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: all.length < 2
-                  ? title
-                  : PopupMenuButton<String>(
-                      tooltip: context.l.selectVehicle,
-                      padding: EdgeInsets.zero,
-                      onSelected: (id) =>
-                          ref.read(settingsProvider.notifier).selectVehicle(id),
-                      itemBuilder: (_) => [
-                        for (final v in all)
-                          CheckedPopupMenuItem(
-                            value: v.id,
-                            checked: v.id == vehicle.id,
-                            child: Text(v.displayName),
-                          ),
-                      ],
-                      child: title,
-                    ),
-            ),
-          ),
-          if (vehicle.plate case final plate?) ...[
-            const SizedBox(width: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                border: Border.all(color: context.colors.textMuted, width: 1.5),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Text(
-                plate,
-                style: AppTheme.figures.copyWith(
-                  fontSize: 18,
-                  color: context.colors.text,
-                ),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _OdometerCluster extends ConsumerWidget {
-  const _OdometerCluster({required this.vehicle, required this.service});
-  final Vehicle vehicle;
-  final TaskWithDue? service;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l;
-    final c = context.colors;
-    final fmt = ref.watch(formattersProvider);
-    final odo = ref.watch(odometerProvider(vehicle.id));
-    final status = odo == null
-        ? ''
-        : odo.isEstimated
-        ? l.odometerEstimated
-        : l.odometerConfirmed;
-
-    return Center(
-      child: ClusterGauge(
-        value: odo == null ? '–' : fmt.odometerValue(odo.estimatedM),
-        unit: fmt.distanceUnit,
-        progress: service?.due.progress,
-        progressColor: switch (service?.due.status) {
-          DueStatus.soon => c.warning,
-          DueStatus.overdue => c.critical,
-          _ => c.accent,
-        },
-        semanticLabel:
-            '${l.odometer}: ${odo == null ? l.noValue : fmt.odometer(odo.estimatedM)}, '
-            '$status. ${l.correctOdometer}',
-        onTap: () => showOdometerSheet(context, vehicle.id),
-        caption: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Flexible(
-                  child: Text(
-                    status,
-                    textAlign: TextAlign.center,
-                    style: context.text.bodySmall,
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Icon(Icons.edit_rounded, size: 15, color: c.accent),
-              ],
-            ),
-            if (service != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(
-                  service!.task.label(l),
-                  textAlign: TextAlign.center,
-                  style: context.text.bodySmall!.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: switch (service!.due.status) {
-                      DueStatus.soon => c.warning,
-                      DueStatus.overdue => c.critical,
-                      _ => c.accent,
-                    },
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
     );
   }
 }

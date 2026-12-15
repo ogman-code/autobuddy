@@ -43,6 +43,7 @@ Future<void> _demo(TestApp app) async {
       plate: Value('DE MO 123'),
       modelYear: Value(2019),
       powerKw: Value(110),
+      color: Value('Blau'),
     ),
     odometerM: 78400000,
   );

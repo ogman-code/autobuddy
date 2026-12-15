@@ -1017,4 +1017,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get licenses => 'Open-source licences';
+
+  @override
+  String get backup => 'Backup';
+
+  @override
+  String get backupHint =>
+      'Keep the file somewhere other than this phone, such as Google Drive or iCloud. It is not encrypted and includes your plate and VIN. GPS routes are not included.';
+
+  @override
+  String get backupCreate => 'Create backup';
+
+  @override
+  String get backupRestore => 'Restore backup';
+
+  @override
+  String get backupRestoreBody =>
+      'All data on this device will be replaced by the contents of the backup.';
+
+  @override
+  String get backupRestored => 'Backup restored';
+
+  @override
+  String get backupInvalid =>
+      'This file is not a valid AutoBuddy backup. Your data is unchanged.';
+
+  @override
+  String get backupNewer =>
+      'This backup was made with a newer version. Please update AutoBuddy.';
+
+  @override
+  String get backupRecording => 'End the current trip first.';
 }

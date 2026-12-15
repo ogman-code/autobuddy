@@ -308,5 +308,14 @@
   "syncRunning": "Eşitleniyor …",
   "syncFailed": "Eşitleme başarısız. Tekrar denenecek.",
   "syncNever": "Henüz eşitlenmedi",
-  "licenses": "Açık kaynak lisansları"
+  "licenses": "Açık kaynak lisansları",
+  "backup": "Yedekleme",
+  "backupHint": "Dosyayı telefonun dışında, örneğin Google Drive veya iCloud'da sakla. Şifreli değildir; plaka ve şasi numarasını içerir. GPS rotaları dahil değildir.",
+  "backupCreate": "Yedek oluştur",
+  "backupRestore": "Yedeği geri yükle",
+  "backupRestoreBody": "Bu cihazdaki tüm veriler yedeğin içeriğiyle değiştirilecek.",
+  "backupRestored": "Yedek geri yüklendi",
+  "backupInvalid": "Bu dosya geçerli bir AutoBuddy yedeği değil. Verilerin değişmedi.",
+  "backupNewer": "Bu yedek daha yeni bir sürümle oluşturulmuş. Lütfen AutoBuddy'yi güncelle.",
+  "backupRecording": "Önce devam eden sürüşü bitir."
 }

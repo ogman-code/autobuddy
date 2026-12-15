@@ -308,5 +308,14 @@
   "syncRunning": "Sincronizando …",
   "syncFailed": "Error de sincronización. Lo intentaremos de nuevo.",
   "syncNever": "Aún sin sincronizar",
-  "licenses": "Licencias de código abierto"
+  "licenses": "Licencias de código abierto",
+  "backup": "Copia de seguridad",
+  "backupHint": "Guarda el archivo fuera del móvil, por ejemplo en Google Drive o iCloud. No está cifrado e incluye matrícula y VIN. Las rutas GPS no están incluidas.",
+  "backupCreate": "Crear copia",
+  "backupRestore": "Restaurar copia",
+  "backupRestoreBody": "Todos los datos de este dispositivo se reemplazarán por el contenido de la copia.",
+  "backupRestored": "Copia restaurada",
+  "backupInvalid": "Este archivo no es una copia de AutoBuddy válida. Tus datos no han cambiado.",
+  "backupNewer": "La copia es de una versión más reciente. Actualiza AutoBuddy.",
+  "backupRecording": "Termina primero el viaje en curso."
 }

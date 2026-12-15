@@ -430,5 +430,14 @@
   "syncRunning": "Synchronisiere …",
   "syncFailed": "Synchronisierung fehlgeschlagen. Wir versuchen es erneut.",
   "syncNever": "Noch nicht synchronisiert",
-  "licenses": "Open-Source-Lizenzen"
+  "licenses": "Open-Source-Lizenzen",
+  "backup": "Sicherung",
+  "backupHint": "Speichere die Datei außerhalb des Handys, zum Beispiel in Google Drive oder iCloud. Sie ist nicht verschlüsselt und enthält auch Kennzeichen und FIN. GPS-Verläufe sind nicht dabei.",
+  "backupCreate": "Sicherung erstellen",
+  "backupRestore": "Sicherung wiederherstellen",
+  "backupRestoreBody": "Alle Daten auf diesem Gerät werden durch den Inhalt der Sicherung ersetzt.",
+  "backupRestored": "Sicherung wiederhergestellt",
+  "backupInvalid": "Diese Datei ist keine gültige AutoBuddy-Sicherung. Deine Daten sind unverändert.",
+  "backupNewer": "Die Sicherung stammt aus einer neueren App-Version. Bitte aktualisiere AutoBuddy.",
+  "backupRecording": "Beende zuerst die laufende Fahrt."
 }

@@ -308,5 +308,14 @@
   "syncRunning": "Synchronisation …",
   "syncFailed": "Échec de la synchronisation. Nouvel essai à venir.",
   "syncNever": "Pas encore synchronisé",
-  "licenses": "Licences open source"
+  "licenses": "Licences open source",
+  "backup": "Sauvegarde",
+  "backupHint": "Conserve le fichier hors du téléphone, par exemple sur Google Drive ou iCloud. Il n'est pas chiffré et contient l'immatriculation et le VIN. Les itinéraires GPS n'y figurent pas.",
+  "backupCreate": "Créer une sauvegarde",
+  "backupRestore": "Restaurer une sauvegarde",
+  "backupRestoreBody": "Toutes les données de cet appareil seront remplacées par le contenu de la sauvegarde.",
+  "backupRestored": "Sauvegarde restaurée",
+  "backupInvalid": "Ce fichier n'est pas une sauvegarde AutoBuddy valide. Tes données sont inchangées.",
+  "backupNewer": "Cette sauvegarde provient d'une version plus récente. Mets AutoBuddy à jour.",
+  "backupRecording": "Termine d'abord le trajet en cours."
 }
