@@ -1,0 +1,70 @@
+# Roadmap und Aufgaben
+
+`[x]` umgesetzt und automatisiert getestet · `[~]` umgesetzt, aber noch nicht unter echten Bedingungen geprüft · `[ ]` offen
+
+## Phase 1: Grundlage
+
+- [x] Flutter-Projekt, Architektur, strenge Analyse
+- [x] Designsystem hell und dunkel, Navigation mit fünf Bereichen
+- [x] Sechs Sprachen, km und Meilen, fünf Währungen
+- [x] Onboarding mit Zustimmung, Gastmodus
+- [x] Datenbankschema mit 24 Tabellen, RLS und Tests
+- [~] Registrierung, Anmeldung, Passwort-Reset, E-Mail-Bestätigung (braucht Supabase-Projekt)
+- [~] Anmeldung mit Apple und Google über den Browser (braucht Anbieter-Zugangsdaten)
+- [ ] Nativer „Sign in with Apple“-Dialog unter iOS
+
+## Phase 2: MVP
+
+- [x] Garage mit mehreren Fahrzeugen, Fahrzeugprofil
+- [x] Dashboard
+- [x] Kilometerstand, Korrektur, Historie
+- [x] Wartungen nach Datum, Strecke oder beidem, Historie
+- [x] Kosten, wiederkehrende Kosten, Tank- und Ladebuch, Verbrauch, Diagramme
+- [x] Manuelles Fahrtenbuch mit Filter, Monats- und Jahressumme
+- [x] Lokale Speicherung, Datenexport (JSON), Datenlöschung
+- [~] Fahrzeugfoto (Kamera nur auf dem Gerät prüfbar)
+- [~] Lokale Erinnerungen (Planung getestet, Zustellung nur auf dem Gerät prüfbar)
+
+## Phase 3: Tracking
+
+- [x] Zustandsautomat, GPS-Filter, Zuordnungslogik
+- [x] Unbestätigte Fahrten mit Rückfrage
+- [x] Wiederherstellung nach Abbruch
+- [x] Sync-Logik mit Konfliktbehandlung (gegen simulierten Server)
+- [~] GPS-Aufzeichnung nach manuellem Start, auch bei gesperrtem Bildschirm
+- [ ] Testfahrten auf echten Android- und iOS-Geräten, Schwellenwerte justieren
+- [ ] Android: Activity Recognition und Bluetooth-Verbindungen als native Auslöser
+- [ ] iOS: Core Motion, Significant Location Change, BLE-Regionen
+- [ ] Bildschirm „Was kann mein Gerät?“ (Capability-Erkennung) und Geräte koppeln
+- [ ] Hintergrund-Standort: Store-Begründung und Einwilligungsdialog
+- [ ] Vom Hersteller erzwungene Akku-Sparmodi erkennen und erklären
+
+## Phase 4: Erweiterte Funktionen
+
+- [ ] AutoBuddy AI über Edge Function mit Kontingent und Kostenbremse, Schaltfläche in der App
+- [ ] Warnleuchten-Scanner
+- [ ] Fahrzeugakte mit privatem Speicher (Bucket und Policies sind angelegt)
+- [ ] OCR für Tacho und Rechnungen
+- [ ] Parkplatz-Finder
+- [ ] Export als PDF und CSV
+
+## Phase 5: Monetarisierung
+
+- [ ] RevenueCat, Webhook, Paywall, Wiederherstellung, Sandbox-Tests
+- [ ] Free- und Premium-Grenzen durchsetzen (bis dahin sind alle Funktionen frei)
+
+## Phase 6: Fahrzeuganbindung
+
+- [ ] OBD2 nur lesend, Tests mit echten Adaptern
+- [ ] Provider-Schnittstelle und offizielle Hersteller-APIs
+- [ ] SmartTag
+
+## Phase 7: Veröffentlichung
+
+- [ ] App-Icon und Startbildschirm (derzeit Flutter-Standard)
+- [ ] Release-Signierung, endgültige App-ID
+- [ ] iOS-Build auf dem Mac oder in einer CI
+- [ ] Server-Push über FCM und APNs
+- [ ] Rechtstexte anwaltlich prüfen und übersetzen
+- [ ] Übersetzungen durch Muttersprachler prüfen
+- [ ] Store-Einträge, Datenschutzangaben, TestFlight, Internal Testing

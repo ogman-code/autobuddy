@@ -1,0 +1,13 @@
+# Konfiguration für die Supabase CLI. Geheimnisse gehören nicht hierher.
+project_id = "autobuddy"
+
+[auth]
+site_url = "de.autobuddy.autobuddy://login-callback"
+additional_redirect_urls = ["de.autobuddy.autobuddy://login-callback"]
+minimum_password_length = 8
+
+[auth.email]
+enable_confirmations = true
+
+[functions.delete-account]
+verify_jwt = true

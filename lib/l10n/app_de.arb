@@ -1,0 +1,434 @@
+{
+  "@@locale": "de",
+  "navHome": "Home",
+  "navGarage": "Garage",
+  "navTrips": "Fahrten",
+  "navCosts": "Kosten",
+  "navProfile": "Profil",
+  "save": "Speichern",
+  "cancel": "Abbrechen",
+  "delete": "Löschen",
+  "edit": "Bearbeiten",
+  "add": "Hinzufügen",
+  "next": "Weiter",
+  "retry": "Erneut versuchen",
+  "all": "Alle",
+  "noValue": "Keine Angabe",
+  "deleteConfirmTitle": "Wirklich löschen?",
+  "deleteConfirmBody": "Das lässt sich nicht rückgängig machen.",
+  "errorGeneric": "Das hat nicht geklappt. Bitte versuche es erneut.",
+  "fieldRequired": "Bitte ausfüllen",
+  "invalidNumber": "Bitte eine gültige Zahl eingeben",
+  "today": "Heute",
+  "thisMonth": "Dieser Monat",
+  "thisYear": "Dieses Jahr",
+  "date": "Datum",
+  "note": "Notiz",
+  "removeDate": "Datum entfernen",
+  "onbTitle1": "Dein Auto. Alles im Blick.",
+  "onbBody1": "Kilometerstand, Wartung, TÜV und Kosten für jedes deiner Fahrzeuge, egal welche Marke.",
+  "onbTitle2": "Der Tacho denkt mit",
+  "onbBody2": "Trage einmal deinen Tachostand ein. Bestätigte Fahrten zählen dazu, Bus, Bahn und fremde Autos nicht.",
+  "onbTitle3": "Deine Daten bleiben deine",
+  "onbBody3": "AutoBuddy funktioniert ohne Konto und offline. Streckenverläufe speichern wir nur, wenn du es erlaubst.",
+  "onbAcceptTerms": "Ich akzeptiere die Nutzungsbedingungen und habe die Datenschutzhinweise gelesen.",
+  "onbStartGuest": "Ohne Konto starten",
+  "onbSignIn": "Anmelden oder registrieren",
+  "termsOfUse": "Nutzungsbedingungen",
+  "privacyPolicy": "Datenschutzhinweise",
+  "signIn": "Anmelden",
+  "signUp": "Registrieren",
+  "signOut": "Abmelden",
+  "email": "E-Mail",
+  "password": "Passwort",
+  "newPassword": "Neues Passwort",
+  "emailInvalid": "Bitte eine gültige E-Mail-Adresse eingeben",
+  "passwordTooShort": "Mindestens 8 Zeichen",
+  "forgotPassword": "Passwort vergessen?",
+  "resetSent": "Falls ein Konto zu dieser Adresse existiert, haben wir dir einen Link geschickt.",
+  "sendResetLink": "Link zum Zurücksetzen senden",
+  "verifyEmail": "Fast fertig: Bestätige deine Adresse über den Link in der E-Mail und melde dich dann an.",
+  "passwordChanged": "Passwort geändert",
+  "continueApple": "Mit Apple fortfahren",
+  "continueGoogle": "Mit Google fortfahren",
+  "authInvalid": "E-Mail oder Passwort stimmt nicht.",
+  "authNotConfirmed": "Bitte bestätige zuerst deine E-Mail-Adresse.",
+  "authRateLimited": "Zu viele Versuche. Bitte warte kurz.",
+  "noConnection": "Keine Verbindung. Deine lokalen Daten bleiben nutzbar.",
+  "cloudNotConfigured": "In dieser App-Version ist kein Cloud-Konto eingerichtet. Deine Daten bleiben auf diesem Gerät.",
+  "guestMode": "Gastmodus",
+  "guestModeBody": "Alle Daten liegen nur auf diesem Gerät.",
+  "signOutBody": "Deine Daten werden synchronisiert und danach von diesem Gerät entfernt.",
+  "signOutUnsynced": "Die Synchronisierung ist fehlgeschlagen. Wenn du dich trotzdem abmeldest, gehen nicht gesicherte Änderungen verloren.",
+  "signOutAnyway": "Trotzdem abmelden",
+  "addVehicle": "Fahrzeug hinzufügen",
+  "editVehicle": "Fahrzeug bearbeiten",
+  "garageEmptyTitle": "Deine Garage ist noch leer",
+  "garageEmptyBody": "Füge dein erstes Fahrzeug hinzu. Marke, Modell und Tachostand genügen.",
+  "activeVehicle": "Ausgewählt",
+  "selectVehicle": "Als aktives Fahrzeug wählen",
+  "make": "Marke",
+  "model": "Modell",
+  "modelYear": "Baujahr",
+  "firstRegistration": "Erstzulassung",
+  "plate": "Kennzeichen",
+  "vin": "FIN (Fahrgestellnummer)",
+  "vinInvalid": "Eine FIN hat 17 Zeichen ohne I, O und Q",
+  "fuelType": "Antrieb",
+  "engine": "Motorisierung",
+  "power": "Leistung",
+  "powerKw": "Leistung in kW",
+  "purchaseDate": "Kaufdatum",
+  "purchasePrice": "Kaufpreis",
+  "vehicleColor": "Farbe",
+  "vehiclePhoto": "Fahrzeugfoto",
+  "photoCamera": "Foto aufnehmen",
+  "photoGallery": "Aus Galerie wählen",
+  "photoRemove": "Foto entfernen",
+  "sectionBasics": "Grunddaten",
+  "sectionTech": "Technik",
+  "sectionPurchase": "Kauf",
+  "deleteVehicleBody": "Fahrten, Wartungen und Kosten dieses Fahrzeugs werden ebenfalls gelöscht.",
+  "fuelPetrol": "Benzin",
+  "fuelDiesel": "Diesel",
+  "fuelHybrid": "Hybrid",
+  "fuelPhev": "Plug-in-Hybrid",
+  "fuelElectric": "Elektro",
+  "fuelLpg": "LPG",
+  "fuelCng": "CNG",
+  "odometer": "Kilometerstand",
+  "odometerEstimated": "Geschätzt",
+  "odometerConfirmed": "Vom Tacho bestätigt",
+  "odometerSince": "{distance} seit Bestätigung am {date}",
+  "@odometerSince": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "correctOdometer": "Tachostand eingeben",
+  "correctOdometerBody": "Lies den Wert direkt vom Tacho ab. Ab dann zählen nur neue bestätigte Fahrten dazu.",
+  "odometerLower": "Der Wert liegt unter dem letzten bestätigten Stand ({value}). Trotzdem speichern?",
+  "@odometerLower": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "odometerHistory": "Korrekturhistorie",
+  "odometerDeviation": "Abweichung zur Schätzung: {value}",
+  "@odometerDeviation": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceManual": "Manuell",
+  "sourceGps": "GPS",
+  "sourceObd": "OBD2",
+  "sourceManufacturer": "Hersteller",
+  "sourceOcr": "Fotoerkennung",
+  "odometerLimits": "Geschätzt heißt: letzter Tachowert plus bestätigte Fahrten. Fahrten ohne dein Handy fehlen darin.",
+  "lastTrip": "Letzte Fahrt",
+  "noTripYet": "Noch keine Fahrt",
+  "monthlyCosts": "Kosten im Monat",
+  "nextService": "Nächster Service",
+  "nextTuv": "TÜV/HU",
+  "notPlanned": "Nicht geplant",
+  "openTasks": "Offene Wartungen",
+  "vehicleStatus": "Fahrzeugstatus",
+  "statusOk": "Alles in Ordnung",
+  "statusSoon": "Steht bevor",
+  "statusOverdue": "Überfällig",
+  "statusUnplanned": "Intervall fehlt",
+  "trackingStatus": "Fahrterkennung",
+  "trackingManual": "Manuell starten",
+  "trackingRunning": "Fahrt läuft",
+  "startTrip": "Fahrt starten",
+  "pendingTripsBanner": "{count, plural, =1{1 Fahrt wartet auf Bestätigung} other{{count} Fahrten warten auf Bestätigung}}",
+  "@pendingTripsBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tripsEmptyTitle": "Noch keine Fahrten",
+  "tripsEmptyBody": "Starte eine Aufzeichnung per GPS oder trage eine Fahrt von Hand ein.",
+  "tripsNoMatch": "Keine Fahrten für diese Auswahl",
+  "addTrip": "Fahrt eintragen",
+  "editTrip": "Fahrt bearbeiten",
+  "distance": "Strecke",
+  "duration": "Dauer",
+  "avgSpeed": "Ø Tempo",
+  "startTime": "Beginn",
+  "endTime": "Ende",
+  "startPlace": "Startort",
+  "endPlace": "Zielort",
+  "category": "Kategorie",
+  "vehicle": "Fahrzeug",
+  "catPrivate": "Privat",
+  "catBusiness": "Geschäftlich",
+  "catCommute": "Arbeitsweg",
+  "catOther": "Sonstiges",
+  "statusPending": "Unbestätigt",
+  "statusConfirmed": "Bestätigt",
+  "statusRejected": "Nicht gezählt",
+  "pendingQuestion": "Wir haben eine Fahrt über {distance} erkannt. Bist du mit deinem registrierten Fahrzeug gefahren?",
+  "@pendingQuestion": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "answerMine": "Ja, mit meinem Fahrzeug",
+  "answerOther": "Anderes Fahrzeug",
+  "answerTransit": "Bus oder Bahn",
+  "answerIgnore": "Fahrt ignorieren",
+  "tripBeforeAnchor": "Diese Fahrt liegt vor der letzten Tachobestätigung. Sie ist dort schon enthalten und ändert den Kilometerstand nicht.",
+  "tripOverlap": "Zu dieser Zeit gibt es für das Fahrzeug schon eine Fahrt.",
+  "tripEndBeforeStart": "Das Ende muss nach dem Beginn liegen.",
+  "tripInFuture": "Die Fahrt darf nicht in der Zukunft liegen.",
+  "tripTooFast": "Strecke und Dauer passen nicht zusammen.",
+  "logbookLegal": "Dieses Fahrtenbuch ist nicht als finanzamtkonform geprüft.",
+  "tripCount": "{count, plural, =1{1 Fahrt} other{{count} Fahrten}}",
+  "@tripCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordingTitle": "Fahrt aufzeichnen",
+  "recordingHint": "AutoBuddy misst die Strecke per GPS, auch bei gesperrtem Bildschirm. Beende die Fahrt am Ziel; nach 15 Minuten Stillstand endet sie von selbst.",
+  "recordingStart": "Aufzeichnung starten",
+  "recordingStop": "Fahrt beenden",
+  "recordingWaiting": "Warte auf GPS-Signal",
+  "recordingPaused": "Fahrzeug steht",
+  "recordingActive": "Aufzeichnung läuft",
+  "recordingSaved": "Fahrt gespeichert: {distance}",
+  "@recordingSaved": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "recordingTooShort": "Strecke zu kurz, nichts gespeichert.",
+  "recordingInterrupted": "Der Standortzugriff wurde beendet. Die bisherige Strecke liegt unbestätigt im Fahrtenbuch.",
+  "locationRationale": "Zum Messen der Strecke braucht AutoBuddy deinen Standort, und zwar nur während einer laufenden Aufzeichnung.",
+  "locationDenied": "Standortzugriff abgelehnt. Du kannst Fahrten weiterhin von Hand eintragen.",
+  "locationServiceOff": "Die Ortungsdienste sind ausgeschaltet.",
+  "openSettings": "Einstellungen öffnen",
+  "recordingNotifTitle": "AutoBuddy zeichnet deine Fahrt auf",
+  "recordingNotifBody": "Tippe, um die Fahrt anzusehen oder zu beenden.",
+  "autoDetectionInfo": "Die automatische Erkennung im Hintergrund (Bluetooth, Bewegungssensoren) ist noch in Entwicklung. Bis dahin startest du Aufzeichnungen selbst.",
+  "maintenance": "Wartung",
+  "addTask": "Wartung planen",
+  "editTask": "Wartung bearbeiten",
+  "maintenanceEmpty": "Noch keine Wartung geplant. Lege Ölwechsel, Inspektion oder TÜV an, und AutoBuddy erinnert dich rechtzeitig.",
+  "taskType": "Art der Wartung",
+  "taskTitle": "Bezeichnung",
+  "intervalKm": "Intervall (Strecke)",
+  "intervalMonths": "Intervall in Monaten",
+  "fixedDueDate": "Fester Termin",
+  "lastDoneDate": "Zuletzt erledigt am",
+  "lastDoneKm": "Zuletzt erledigt bei",
+  "intervalHint": "Die richtigen Intervalle stehen im Serviceheft oder Handbuch deines Fahrzeugs. AutoBuddy gibt keine Herstellerwerte vor.",
+  "taskNeedsPlan": "Gib ein Intervall oder einen festen Termin an.",
+  "intervalNeedsLast": "Für ein Intervall braucht AutoBuddy den letzten Stand.",
+  "markDone": "Als erledigt eintragen",
+  "doneOn": "Erledigt am",
+  "cost": "Kosten",
+  "nextDueDate": "Nächster Termin",
+  "serviceHistory": "Wartungshistorie",
+  "dueOn": "am {date}",
+  "@dueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dueAt": "bei {value}",
+  "@dueAt": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dueIn": "noch {value}",
+  "@dueIn": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "overdueBy": "{value} überfällig",
+  "@overdueBy": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "daysCount": "{count, plural, =1{1 Tag} other{{count} Tage}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mtOil": "Ölwechsel",
+  "mtOilFilter": "Ölfilter",
+  "mtAirFilter": "Luftfilter",
+  "mtCabinFilter": "Innenraumfilter",
+  "mtBrakePads": "Bremsbeläge",
+  "mtBrakeDiscs": "Bremsscheiben",
+  "mtBrakeFluid": "Bremsflüssigkeit",
+  "mtTimingBelt": "Zahnriemen",
+  "mtTimingChain": "Steuerkette",
+  "mtSparkPlugs": "Zündkerzen",
+  "mtGearboxOil": "Getriebeöl",
+  "mtCoolant": "Kühlmittel",
+  "mtBattery": "Batterie",
+  "mtTyreChange": "Reifenwechsel",
+  "mtTyreTread": "Reifenprofil prüfen",
+  "mtAircon": "Klimaanlagenservice",
+  "mtInspection": "Inspektion",
+  "mtTuv": "TÜV/HU",
+  "mtCustom": "Eigene Aufgabe",
+  "addExpense": "Kosten erfassen",
+  "editExpense": "Kosten bearbeiten",
+  "amount": "Betrag",
+  "costsEmptyTitle": "Noch keine Kosten",
+  "costsEmptyBody": "Erfasse Tanken, Versicherung oder Reparaturen und sieh, was dein Auto wirklich kostet.",
+  "recurrence": "Wiederholung",
+  "recNone": "Einmalig",
+  "recMonthly": "Monatlich",
+  "recQuarterly": "Vierteljährlich",
+  "recYearly": "Jährlich",
+  "recurrenceEnd": "Letzte Zahlung",
+  "quantityLitres": "Menge in Litern",
+  "quantityKg": "Menge in kg",
+  "quantityKwh": "Menge in kWh",
+  "fullTank": "Vollgetankt",
+  "fullCharge": "Vollgeladen",
+  "fullTankHint": "Der Verbrauch lässt sich nur zwischen zwei vollen Füllungen mit Tachostand berechnen.",
+  "costPerKm": "Kosten pro km",
+  "costPerMile": "Kosten pro Meile",
+  "consumptionFuel": "Ø Kraftstoff",
+  "consumptionPower": "Ø Strom",
+  "notEnoughData": "Zu wenig Daten",
+  "costsByMonth": "Kosten pro Monat",
+  "costsByGroup": "Verteilung",
+  "consumptionTrend": "Verbrauchsverlauf",
+  "comparedPrevMonth": "{value} gegenüber Vormonat",
+  "@comparedPrevMonth": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "otherCurrencyHint": "Kosten in anderen Währungen sind hier nicht enthalten.",
+  "entries": "Einträge",
+  "groupEnergy": "Energie",
+  "groupInsurance": "Steuer & Versicherung",
+  "groupWorkshop": "Werkstatt & Teile",
+  "groupOnRoad": "Unterwegs",
+  "groupFinance": "Finanzierung",
+  "exFuel": "Tanken",
+  "exCharging": "Strom laden",
+  "exInsurance": "Versicherung",
+  "exTax": "Kfz-Steuer",
+  "exRepair": "Reparatur",
+  "exInspection": "Inspektion",
+  "exParts": "Ersatzteile",
+  "exTyres": "Reifen",
+  "exTuv": "TÜV/HU",
+  "exParking": "Parken",
+  "exToll": "Maut",
+  "exWash": "Autowäsche",
+  "exFinancing": "Finanzierung",
+  "exLeasing": "Leasing",
+  "exOther": "Sonstige Kosten",
+  "account": "Konto",
+  "appearance": "Darstellung",
+  "themeSystem": "System",
+  "themeLight": "Hell",
+  "themeDark": "Dunkel",
+  "language": "Sprache",
+  "languageSystem": "Wie Gerät",
+  "units": "Einheiten",
+  "unitKm": "Kilometer",
+  "unitMiles": "Meilen",
+  "currency": "Währung",
+  "notifications": "Benachrichtigungen",
+  "notifTuv": "TÜV-Termine",
+  "notifMaintenance": "Wartungen",
+  "notifPayments": "Wiederkehrende Zahlungen",
+  "notifPendingTrips": "Unbestätigte Fahrten",
+  "notifDenied": "Benachrichtigungen sind in den Systemeinstellungen ausgeschaltet.",
+  "notifEnable": "Benachrichtigungen erlauben",
+  "remSoonTitle": "{task} steht bevor",
+  "@remSoonTitle": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "remOverdueTitle": "{task} ist überfällig",
+  "@remOverdueTitle": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "remPaymentTitle": "Zahlung: {task}",
+  "@remPaymentTitle": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "remPendingTitle": "Unbestätigte Fahrt",
+  "privacy": "Datenschutz",
+  "storeRoutes": "Streckenverläufe speichern",
+  "storeRoutesBody": "Aus: GPS-Punkte werden nach jeder Fahrt gelöscht, nur die Strecke bleibt. Verläufe bleiben in jedem Fall auf diesem Gerät.",
+  "retention": "Aufbewahrung der Verläufe",
+  "deleteRoutes": "Standortverlauf löschen",
+  "deleteRoutesDone": "Standortverlauf gelöscht",
+  "exportData": "Meine Daten exportieren",
+  "deleteAllData": "Alle Daten auf diesem Gerät löschen",
+  "deleteAccount": "Konto löschen",
+  "deleteAccountBody": "Dein Konto und alle Daten in der Cloud und auf diesem Gerät werden endgültig gelöscht.",
+  "legalDraft": "Entwurf, rechtlich noch nicht geprüft. Nur auf Deutsch verfügbar.",
+  "legal": "Rechtliches",
+  "syncNow": "Jetzt synchronisieren",
+  "syncOk": "Synchronisiert: {time}",
+  "@syncOk": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncRunning": "Synchronisiere …",
+  "syncFailed": "Synchronisierung fehlgeschlagen. Wir versuchen es erneut.",
+  "syncNever": "Noch nicht synchronisiert",
+  "licenses": "Open-Source-Lizenzen"
+}
