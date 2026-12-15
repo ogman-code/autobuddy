@@ -203,6 +203,17 @@ void main() {
     await finish(tester);
   });
 
+  testWidgets('Navigationsleiste bleibt flach trotz Statusleiste', (
+    tester,
+  ) async {
+    const insets = FakeViewPadding(top: 59 * 3, bottom: 34 * 3);
+    tester.view.padding = insets;
+    tester.view.viewPadding = insets;
+    await start(tester);
+    expect(tester.getSize(find.byType(NavigationBar)).height, 66);
+    await finish(tester);
+  });
+
   for (final language in ['de', 'en', 'tr', 'fr', 'it', 'es']) {
     testWidgets('kein Überlauf bei großer Schrift, kleinem Gerät ($language)', (
       tester,

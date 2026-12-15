@@ -210,6 +210,8 @@ class _Shell extends StatelessWidget {
               radius: 33,
               child: MediaQuery.removePadding(
                 context: context,
+                // Sonst rechnet die Leiste den Platz der Statusleiste mit ein.
+                removeTop: true,
                 removeBottom: true,
                 child: NavigationBar(
                   selectedIndex: shell.currentIndex,
