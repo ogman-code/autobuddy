@@ -1,8 +1,12 @@
+import 'dart:async';
+
+import 'package:autobuddy/app/app.dart';
 import 'package:autobuddy/core/database/app_database.dart';
 import 'package:autobuddy/features/garage/data/vehicle_repository.dart';
 import 'package:autobuddy/features/maintenance/data/maintenance_repository.dart';
 import 'package:autobuddy/features/maintenance/domain/maintenance_schedule.dart';
 import 'package:autobuddy/features/mileage/domain/odometer_calculator.dart';
+import 'package:autobuddy/features/recap/presentation/recap_screen.dart';
 import 'package:autobuddy/features/tracking/data/location_source.dart';
 import 'package:autobuddy/features/trips/data/trip_repository.dart';
 import 'package:drift/drift.dart' show Value;
@@ -258,6 +262,10 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
       }
+      unawaited(app.container.read(routerProvider).push('/recap'));
+      await tester.pumpAndSettle();
+      expect(find.byType(RecapScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
       await finish(tester);
     });
   }

@@ -179,6 +179,7 @@ void main() {
         'costs': '/costs',
         'maintenance': '/vehicle/CAR/maintenance',
         'record': '/record',
+        'recap': '/recap',
         'expense': '/expense/new',
       },
     ),

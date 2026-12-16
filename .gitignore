@@ -59,3 +59,4 @@ key.properties
 supabase/.temp/
 supabase/.branches/
 supabase/tests/node_modules/
+/ios/Flutter/Signing.xcconfig

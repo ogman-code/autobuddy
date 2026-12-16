@@ -186,6 +186,13 @@ class VehicleDashboard extends ConsumerWidget {
                         '${fmt.weekday(trips.first.startedAt)}',
               onTap: () => context.go('/trips'),
             ),
+            _Line(
+              icon: Icons.auto_awesome_rounded,
+              iconColor: c.accent,
+              label: l.recap,
+              value: l.recapTeaser,
+              onTap: () => context.push('/recap'),
+            ),
             const _TrackingLine(),
           ],
         ),

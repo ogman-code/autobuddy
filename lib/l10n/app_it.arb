@@ -317,5 +317,18 @@
   "backupRestored": "Backup ripristinato",
   "backupInvalid": "Questo file non è un backup AutoBuddy valido. I tuoi dati sono invariati.",
   "backupNewer": "Il backup proviene da una versione più recente. Aggiorna AutoBuddy.",
-  "backupRecording": "Termina prima il viaggio in corso."
+  "backupRecording": "Termina prima il viaggio in corso.",
+  "recap": "Riepilogo",
+  "recapTeaser": "Il tuo mese e il tuo anno in numeri",
+  "recapMonth": "Mese",
+  "recapYear": "Anno",
+  "recapPrevious": "Precedente",
+  "recapNext": "Successivo",
+  "recapEmpty": "Nessun viaggio o costo per questo periodo.",
+  "recapLongest": "Viaggio più lungo",
+  "recapWeekday": "Giorno con più strada",
+  "recapConsumption": "Consumo",
+  "recapChange": "{value} rispetto al periodo precedente",
+  "recapEarth": "È il {value}% del giro della Terra",
+  "share": "Condividi"
 }

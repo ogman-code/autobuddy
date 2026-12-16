@@ -317,5 +317,18 @@
   "backupRestored": "Sauvegarde restaurée",
   "backupInvalid": "Ce fichier n'est pas une sauvegarde AutoBuddy valide. Tes données sont inchangées.",
   "backupNewer": "Cette sauvegarde provient d'une version plus récente. Mets AutoBuddy à jour.",
-  "backupRecording": "Termine d'abord le trajet en cours."
+  "backupRecording": "Termine d'abord le trajet en cours.",
+  "recap": "Bilan",
+  "recapTeaser": "Ton mois et ton année en chiffres",
+  "recapMonth": "Mois",
+  "recapYear": "Année",
+  "recapPrevious": "Précédent",
+  "recapNext": "Suivant",
+  "recapEmpty": "Aucun trajet ni coût pour cette période.",
+  "recapLongest": "Trajet le plus long",
+  "recapWeekday": "Jour le plus roulé",
+  "recapConsumption": "Consommation",
+  "recapChange": "{value} par rapport à la période précédente",
+  "recapEarth": "Soit {value} % du tour de la Terre",
+  "share": "Partager"
 }

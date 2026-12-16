@@ -317,5 +317,18 @@
   "backupRestored": "Backup restored",
   "backupInvalid": "This file is not a valid AutoBuddy backup. Your data is unchanged.",
   "backupNewer": "This backup was made with a newer version. Please update AutoBuddy.",
-  "backupRecording": "End the current trip first."
+  "backupRecording": "End the current trip first.",
+  "recap": "Recap",
+  "recapTeaser": "Your month and year in numbers",
+  "recapMonth": "Month",
+  "recapYear": "Year",
+  "recapPrevious": "Earlier",
+  "recapNext": "Later",
+  "recapEmpty": "There are no trips or costs for this period yet.",
+  "recapLongest": "Longest trip",
+  "recapWeekday": "Busiest day of the week",
+  "recapConsumption": "Consumption",
+  "recapChange": "{value} vs. the period before",
+  "recapEarth": "That's {value}% of the way around the Earth",
+  "share": "Share"
 }

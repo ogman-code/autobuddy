@@ -1043,4 +1043,47 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupRecording => 'Önce devam eden sürüşü bitir.';
+
+  @override
+  String get recap => 'Özet';
+
+  @override
+  String get recapTeaser => 'Ayın ve yılın rakamlarla';
+
+  @override
+  String get recapMonth => 'Ay';
+
+  @override
+  String get recapYear => 'Yıl';
+
+  @override
+  String get recapPrevious => 'Önceki';
+
+  @override
+  String get recapNext => 'Sonraki';
+
+  @override
+  String get recapEmpty => 'Bu dönem için henüz yolculuk veya masraf yok.';
+
+  @override
+  String get recapLongest => 'En uzun yolculuk';
+
+  @override
+  String get recapWeekday => 'En çok yol yapılan gün';
+
+  @override
+  String get recapConsumption => 'Tüketim';
+
+  @override
+  String recapChange(String value) {
+    return 'Önceki döneme göre $value';
+  }
+
+  @override
+  String recapEarth(String value) {
+    return 'Dünya çevresinin %$value kadarı';
+  }
+
+  @override
+  String get share => 'Paylaş';
 }

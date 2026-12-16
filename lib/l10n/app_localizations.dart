@@ -2010,6 +2010,84 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Beende zuerst die laufende Fahrt.'**
   String get backupRecording;
+
+  /// No description provided for @recap.
+  ///
+  /// In de, this message translates to:
+  /// **'Rückblick'**
+  String get recap;
+
+  /// No description provided for @recapTeaser.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Monat und dein Jahr in Zahlen'**
+  String get recapTeaser;
+
+  /// No description provided for @recapMonth.
+  ///
+  /// In de, this message translates to:
+  /// **'Monat'**
+  String get recapMonth;
+
+  /// No description provided for @recapYear.
+  ///
+  /// In de, this message translates to:
+  /// **'Jahr'**
+  String get recapYear;
+
+  /// No description provided for @recapPrevious.
+  ///
+  /// In de, this message translates to:
+  /// **'Früher'**
+  String get recapPrevious;
+
+  /// No description provided for @recapNext.
+  ///
+  /// In de, this message translates to:
+  /// **'Später'**
+  String get recapNext;
+
+  /// No description provided for @recapEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Für diesen Zeitraum gibt es noch keine Fahrten oder Kosten.'**
+  String get recapEmpty;
+
+  /// No description provided for @recapLongest.
+  ///
+  /// In de, this message translates to:
+  /// **'Längste Fahrt'**
+  String get recapLongest;
+
+  /// No description provided for @recapWeekday.
+  ///
+  /// In de, this message translates to:
+  /// **'Meiste Kilometer am'**
+  String get recapWeekday;
+
+  /// No description provided for @recapConsumption.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbrauch'**
+  String get recapConsumption;
+
+  /// No description provided for @recapChange.
+  ///
+  /// In de, this message translates to:
+  /// **'{value} gegenüber dem Zeitraum davor'**
+  String recapChange(String value);
+
+  /// No description provided for @recapEarth.
+  ///
+  /// In de, this message translates to:
+  /// **'Das sind {value} % einer Erdumrundung'**
+  String recapEarth(String value);
+
+  /// No description provided for @share.
+  ///
+  /// In de, this message translates to:
+  /// **'Teilen'**
+  String get share;
 }
 
 class _AppLocalizationsDelegate

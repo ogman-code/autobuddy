@@ -81,6 +81,8 @@
 	<string>Damit fotografierst du dein Fahrzeug.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Damit wählst du ein Foto deines Fahrzeugs aus.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>location</string>

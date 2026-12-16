@@ -1,1 +1,3 @@
 #include "Generated.xcconfig"
+// Optional und nicht in Git: DEVELOPMENT_TEAM für App und Widget.
+#include? "Signing.xcconfig"

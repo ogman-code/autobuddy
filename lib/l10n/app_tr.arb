@@ -317,5 +317,18 @@
   "backupRestored": "Yedek geri yüklendi",
   "backupInvalid": "Bu dosya geçerli bir AutoBuddy yedeği değil. Verilerin değişmedi.",
   "backupNewer": "Bu yedek daha yeni bir sürümle oluşturulmuş. Lütfen AutoBuddy'yi güncelle.",
-  "backupRecording": "Önce devam eden sürüşü bitir."
+  "backupRecording": "Önce devam eden sürüşü bitir.",
+  "recap": "Özet",
+  "recapTeaser": "Ayın ve yılın rakamlarla",
+  "recapMonth": "Ay",
+  "recapYear": "Yıl",
+  "recapPrevious": "Önceki",
+  "recapNext": "Sonraki",
+  "recapEmpty": "Bu dönem için henüz yolculuk veya masraf yok.",
+  "recapLongest": "En uzun yolculuk",
+  "recapWeekday": "En çok yol yapılan gün",
+  "recapConsumption": "Tüketim",
+  "recapChange": "Önceki döneme göre {value}",
+  "recapEarth": "Dünya çevresinin %{value} kadarı",
+  "share": "Paylaş"
 }

@@ -1054,4 +1054,48 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get backupRecording => 'Beende zuerst die laufende Fahrt.';
+
+  @override
+  String get recap => 'Rückblick';
+
+  @override
+  String get recapTeaser => 'Dein Monat und dein Jahr in Zahlen';
+
+  @override
+  String get recapMonth => 'Monat';
+
+  @override
+  String get recapYear => 'Jahr';
+
+  @override
+  String get recapPrevious => 'Früher';
+
+  @override
+  String get recapNext => 'Später';
+
+  @override
+  String get recapEmpty =>
+      'Für diesen Zeitraum gibt es noch keine Fahrten oder Kosten.';
+
+  @override
+  String get recapLongest => 'Längste Fahrt';
+
+  @override
+  String get recapWeekday => 'Meiste Kilometer am';
+
+  @override
+  String get recapConsumption => 'Verbrauch';
+
+  @override
+  String recapChange(String value) {
+    return '$value gegenüber dem Zeitraum davor';
+  }
+
+  @override
+  String recapEarth(String value) {
+    return 'Das sind $value % einer Erdumrundung';
+  }
+
+  @override
+  String get share => 'Teilen';
 }

@@ -22,8 +22,10 @@ import '../features/maintenance/data/maintenance_repository.dart';
 import '../features/maintenance/presentation/maintenance_screens.dart';
 import '../features/notifications/data/notification_service.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
+import '../features/recap/presentation/recap_screen.dart';
 import '../features/settings/data/settings_controller.dart';
 import '../features/settings/presentation/settings_screens.dart';
+import '../features/surfaces/data/surface_sync.dart';
 import '../features/tracking/data/trip_recorder.dart';
 import '../features/tracking/presentation/recording_screen.dart';
 import '../features/trips/data/trip_repository.dart';
@@ -130,6 +132,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           builder: (t) => TripFormScreen(trip: t),
         ),
       ),
+      GoRoute(path: '/recap', builder: (_, _) => const RecapScreen()),
       GoRoute(path: '/record', builder: (_, _) => const RecordingScreen()),
       GoRoute(
         path: '/expense/new',
@@ -278,6 +281,7 @@ class _AutoBuddyAppState extends ConsumerState<AutoBuddyApp> {
   Widget build(BuildContext context) {
     // Laufen unabhängig vom sichtbaren Bildschirm.
     ref.watch(reminderSyncProvider);
+    ref.watch(surfaceSyncProvider);
     ref.watch(syncControllerProvider.select((_) => null));
     final theme = ref.watch(settingsProvider.select((s) => s.theme));
     return MaterialApp.router(

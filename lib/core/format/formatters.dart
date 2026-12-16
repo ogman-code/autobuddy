@@ -141,6 +141,10 @@ class Formatters {
   String monthShort(DateTime d) => DateFormat.MMM(locale).format(d.toLocal());
   String weekday(DateTime d) => DateFormat.MMMEd(locale).format(d.toLocal());
 
+  /// 1 = Montag.
+  String weekdayName(int weekday) =>
+      DateFormat.EEEE(locale).format(DateTime(2024, 1, weekday));
+
   String duration(Duration d) {
     final h = d.inHours;
     final m = d.inMinutes % 60;

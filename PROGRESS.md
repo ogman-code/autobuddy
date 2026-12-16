@@ -2,16 +2,17 @@
 
 Stand: 15.12.2026, Version 0.1.0
 
-Phase 1 und 2 sind umgesetzt, aus Phase 3 der Tracking-Kern und die GPS-Aufzeichnung nach manuellem Start. **Die App ist nicht produktionsreif:** Sie lief bisher nur als Vorschau unter Windows, noch auf keinem Handy und noch nie gegen ein echtes Supabase-Projekt.
+Phase 1 und 2 sind umgesetzt, aus Phase 3 der Tracking-Kern und die GPS-Aufzeichnung nach manuellem Start. **Die App ist nicht produktionsreif:** Sie lief auf einem iPhone, aber noch ohne Testfahrten, noch auf keinem Android-Gerät und noch nie gegen ein echtes Supabase-Projekt.
 
 ## Geprüft
 
 | Was | Wie |
 |---|---|
-| 107 Flutter-Tests | Logik, lokale Datenbank, Sicherung, Sync, Aufzeichnung, Nutzerabläufe, große Schrift auf kleinem Display in 6 Sprachen |
+| 116 Flutter-Tests | Logik, lokale Datenbank, Sicherung, Sync, Aufzeichnung, Nutzerabläufe, große Schrift auf kleinem Display in 6 Sprachen |
 | 18 Datenbanktests | Migration und Zugriffsrechte auf PostgreSQL (PGlite) |
 | `flutter analyze` | keine Befunde |
 | Edge Function `delete-account` | nur Typprüfung, nicht ausgeführt |
+| iOS-Release-Build | gebaut und auf einem iPhone 15 Pro Max gestartet |
 | Android-Debug-Build | erfolgreich gebaut, nicht auf einem Gerät gestartet |
 
 ## Pflichtszenarien aus dem Konzept
@@ -37,7 +38,7 @@ Phase 1 und 2 sind umgesetzt, aus Phase 3 der Tracking-Kern und die GPS-Aufzeich
 - Zustellung der Erinnerungen, auch nach einem Neustart
 - Kamera und Fotoauswahl, Teilen von Datenexport und Sicherung, Auswahl der Sicherungsdatei
 - Rücksprung aus E-Mail-Links und Anmeldung mit Apple und Google
-- Kompletter iOS-Build (unter Windows nicht möglich)
+- Live-Aktivität und Widget während einer echten Fahrt
 
 ## Bekannte Einschränkungen
 

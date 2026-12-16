@@ -76,6 +76,8 @@ flutter build appbundle --dart-define-from-file=.env   # vorher Signierung einri
 flutter build ipa --dart-define-from-file=.env         # nur auf dem Mac
 ```
 
+Für Builds auf ein iPhone `ios/Flutter/Signing.xcconfig` mit der Zeile `DEVELOPMENT_TEAM = <Team-ID>` anlegen. Die Datei ist von Git ausgeschlossen und gilt für App und Widget.
+
 Release-Builds sind derzeit mit dem Debug-Schlüssel signiert und so nicht für den Play Store geeignet.
 
 Die App-ID `de.autobuddy.autobuddy` ist vorläufig. Nach der ersten Veröffentlichung lässt sie sich nicht mehr ändern.

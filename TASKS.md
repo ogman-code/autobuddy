@@ -49,6 +49,11 @@
 - [ ] Parkplatz-Finder
 - [ ] Export als PDF und CSV
 
+- [x] Monats- und Jahresrückblick, als Bild teilbar
+- [~] iOS-Widget für Home- und Sperrbildschirm (ab iOS 17)
+- [~] Live-Aktivität und Dynamic Island während der Fahrt (ab iOS 17)
+- [ ] Widget für Android
+
 ## Phase 5: Monetarisierung
 
 - [ ] RevenueCat, Webhook, Paywall, Wiederherstellung, Sandbox-Tests
@@ -64,7 +69,7 @@
 
 - [ ] App-Icon und Startbildschirm (derzeit Flutter-Standard)
 - [ ] Release-Signierung, endgültige App-ID
-- [ ] iOS-Build auf dem Mac oder in einer CI
+- [x] iOS-Build auf dem Mac
 - [ ] Server-Push über FCM und APNs
 - [ ] Rechtstexte anwaltlich prüfen und übersetzen
 - [ ] Übersetzungen durch Muttersprachler prüfen

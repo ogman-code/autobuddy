@@ -439,5 +439,32 @@
   "backupRestored": "Sicherung wiederhergestellt",
   "backupInvalid": "Diese Datei ist keine gültige AutoBuddy-Sicherung. Deine Daten sind unverändert.",
   "backupNewer": "Die Sicherung stammt aus einer neueren App-Version. Bitte aktualisiere AutoBuddy.",
-  "backupRecording": "Beende zuerst die laufende Fahrt."
+  "backupRecording": "Beende zuerst die laufende Fahrt.",
+  "recap": "Rückblick",
+  "recapTeaser": "Dein Monat und dein Jahr in Zahlen",
+  "recapMonth": "Monat",
+  "recapYear": "Jahr",
+  "recapPrevious": "Früher",
+  "recapNext": "Später",
+  "recapEmpty": "Für diesen Zeitraum gibt es noch keine Fahrten oder Kosten.",
+  "recapLongest": "Längste Fahrt",
+  "recapWeekday": "Meiste Kilometer am",
+  "recapConsumption": "Verbrauch",
+  "recapChange": "{value} gegenüber dem Zeitraum davor",
+  "@recapChange": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "recapEarth": "Das sind {value} % einer Erdumrundung",
+  "@recapEarth": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "share": "Teilen"
 }

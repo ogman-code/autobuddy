@@ -1048,4 +1048,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupRecording => 'End the current trip first.';
+
+  @override
+  String get recap => 'Recap';
+
+  @override
+  String get recapTeaser => 'Your month and year in numbers';
+
+  @override
+  String get recapMonth => 'Month';
+
+  @override
+  String get recapYear => 'Year';
+
+  @override
+  String get recapPrevious => 'Earlier';
+
+  @override
+  String get recapNext => 'Later';
+
+  @override
+  String get recapEmpty => 'There are no trips or costs for this period yet.';
+
+  @override
+  String get recapLongest => 'Longest trip';
+
+  @override
+  String get recapWeekday => 'Busiest day of the week';
+
+  @override
+  String get recapConsumption => 'Consumption';
+
+  @override
+  String recapChange(String value) {
+    return '$value vs. the period before';
+  }
+
+  @override
+  String recapEarth(String value) {
+    return 'That\'s $value% of the way around the Earth';
+  }
+
+  @override
+  String get share => 'Share';
 }

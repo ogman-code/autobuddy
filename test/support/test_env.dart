@@ -8,6 +8,7 @@ import 'package:autobuddy/core/sync/sync_engine.dart';
 import 'package:autobuddy/features/garage/presentation/vehicle_photo.dart';
 import 'package:autobuddy/features/notifications/data/notification_service.dart';
 import 'package:autobuddy/features/settings/data/settings_controller.dart';
+import 'package:autobuddy/features/surfaces/data/surface_sync.dart';
 import 'package:autobuddy/features/tracking/data/location_source.dart';
 import 'package:autobuddy/features/tracking/domain/gps_distance.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
@@ -40,6 +41,16 @@ class FakeNotifications implements NotificationService {
       scheduled = messages;
   @override
   Future<void> show(ScheduledMessage message) async => shown.add(message);
+}
+
+class FakeSurfaces implements SurfaceService {
+  final List<String?> widgets = [];
+  final List<Map<String, Object>?> trips = [];
+
+  @override
+  Future<void> updateWidget(String? json) async => widgets.add(json);
+  @override
+  Future<void> updateTrip(Map<String, Object>? trip) async => trips.add(trip);
 }
 
 class FakeLocation implements LocationSource {
@@ -127,6 +138,7 @@ class TestApp {
           settings ?? {'onboarded': '1', 'language': 'de', 'theme': 'dark'},
         ),
         notificationServiceProvider.overrideWithValue(notifications),
+        surfaceServiceProvider.overrideWithValue(surfaces),
         locationSourceProvider.overrideWithValue(location),
         photoStoreProvider.overrideWithValue(
           PhotoStore(Directory('${Directory.systemTemp.path}/autobuddy_test')),
@@ -137,6 +149,7 @@ class TestApp {
 
   final AppDatabase db = memoryDatabase();
   final FakeNotifications notifications = FakeNotifications();
+  final FakeSurfaces surfaces = FakeSurfaces();
   final FakeLocation location = FakeLocation();
   DateTime now;
   late final ProviderContainer container;
