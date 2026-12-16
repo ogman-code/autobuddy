@@ -5,6 +5,7 @@ import 'package:autobuddy/app/app.dart';
 import 'package:autobuddy/core/database/app_database.dart';
 import 'package:autobuddy/core/providers.dart';
 import 'package:autobuddy/core/sync/sync_engine.dart';
+import 'package:autobuddy/features/detection/data/trip_detector.dart';
 import 'package:autobuddy/features/garage/presentation/vehicle_photo.dart';
 import 'package:autobuddy/features/notifications/data/notification_service.dart';
 import 'package:autobuddy/features/scan/data/text_scanner.dart';
@@ -54,6 +55,36 @@ class FakeSurfaces implements SurfaceService {
   Future<void> updateWidget(String? json) async => widgets.add(json);
   @override
   Future<void> updateTrip(Map<String, Object>? trip) async => trips.add(trip);
+}
+
+class FakeDetector implements TripDetector {
+  @override
+  bool isSupported = false;
+  DetectionStatus current = (access: DetectionAccess.always, precise: true);
+  List<DetectedTrip> trips = [];
+  bool? enabled;
+  bool suspended = false;
+
+  @override
+  Future<DetectionStatus> status() async => current;
+  @override
+  Future<void> requestPermission() async {}
+  @override
+  Future<void> configure({
+    required bool enabled,
+    required bool notify,
+    required String title,
+    required String body,
+  }) async => this.enabled = enabled;
+  @override
+  Future<void> suspend(bool on) async => suspended = on;
+  @override
+  Future<List<DetectedTrip>> finishedTrips() async => [...trips];
+  @override
+  Future<void> discard(List<String> ids) async =>
+      trips.removeWhere((t) => ids.contains(t.id));
+  @override
+  Future<void> clear() async => trips = [];
 }
 
 class FakeScanner implements TextScanner {
@@ -150,6 +181,7 @@ class TestApp {
           settings ?? {'onboarded': '1', 'language': 'de', 'theme': 'dark'},
         ),
         notificationServiceProvider.overrideWithValue(notifications),
+        tripDetectorProvider.overrideWithValue(detector),
         textScannerProvider.overrideWithValue(scanner),
         surfaceServiceProvider.overrideWithValue(surfaces),
         locationSourceProvider.overrideWithValue(location),
@@ -162,6 +194,7 @@ class TestApp {
 
   final AppDatabase db = memoryDatabase();
   final FakeNotifications notifications = FakeNotifications();
+  final FakeDetector detector = FakeDetector();
   final FakeScanner scanner = FakeScanner();
   final FakeSurfaces surfaces = FakeSurfaces();
   final FakeLocation location = FakeLocation();

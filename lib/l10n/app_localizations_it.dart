@@ -1104,4 +1104,40 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get scanNothing => 'Nessun dato utile trovato. Inseriscilo a mano.';
+
+  @override
+  String get autoDetect => 'Rileva i viaggi automaticamente';
+
+  @override
+  String get trackingAuto => 'Automatico';
+
+  @override
+  String get autoDetectHow =>
+      'AutoBuddy si accorge quando parti e misura la distanza anche con l\'app chiusa. Le prime centinaia di metri possono mancare.';
+
+  @override
+  String get autoDetectConfirm =>
+      'I viaggi rilevati contano solo dopo la tua conferma. Rifiuta semplicemente autobus, treni e altre auto.';
+
+  @override
+  String get autoDetectPrivacy =>
+      'Serve l\'accesso alla posizione su “Sempre”. Tutto viene elaborato sul tuo iPhone. Disattivando, le registrazioni non ancora importate vengono eliminate.';
+
+  @override
+  String get autoDetectBattery =>
+      'Il GPS consuma batteria. È attivo durante il viaggio e brevemente, per verificare, quando ti allontani dal parcheggio. Non chiudere l\'app dal selettore app, altrimenti il rilevamento può fermarsi.';
+
+  @override
+  String get autoDetectReady => 'Il rilevamento è attivo';
+
+  @override
+  String get autoDetectNeedsAlways =>
+      'Nelle impostazioni scegli “Sempre” per la posizione e attiva “Posizione esatta”.';
+
+  @override
+  String get autoDetectedTitle => 'Viaggio rilevato';
+
+  @override
+  String get autoDetectedBody =>
+      'Era la tua auto? Apri AutoBuddy e conferma il viaggio.';
 }

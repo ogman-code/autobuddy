@@ -334,5 +334,15 @@
   "scanReceipt": "Escanear recibo",
   "scanOdometer": "Fotografiar el cuentakilómetros",
   "scanCheck": "Comprueba que todo sea correcto.",
-  "scanNothing": "No se encontró nada útil. Introdúcelo a mano."
+  "scanNothing": "No se encontró nada útil. Introdúcelo a mano.",
+  "autoDetect": "Detectar viajes automáticamente",
+  "trackingAuto": "Automático",
+  "autoDetectHow": "AutoBuddy nota cuándo arrancas y mide la distancia incluso con la app cerrada. Pueden faltar los primeros cientos de metros.",
+  "autoDetectConfirm": "Los viajes detectados solo cuentan cuando los confirmas. Rechaza sin más el autobús, el tren y otros coches.",
+  "autoDetectPrivacy": "Necesita el acceso a la ubicación en «Siempre». Todo se procesa en tu iPhone. Al desactivarlo se borran las grabaciones aún no importadas.",
+  "autoDetectBattery": "El GPS gasta batería. Funciona durante el viaje y brevemente, para comprobar, cuando te alejas del aparcamiento. No cierres la app desde el selector de apps o la detección puede detenerse.",
+  "autoDetectReady": "La detección está activa",
+  "autoDetectNeedsAlways": "En Ajustes, elige «Siempre» en Localización y activa «Ubicación exacta».",
+  "autoDetectedTitle": "Viaje detectado",
+  "autoDetectedBody": "¿Era tu coche? Abre AutoBuddy y confirma el viaje."
 }

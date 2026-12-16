@@ -2112,6 +2112,66 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Darauf war nichts Passendes zu erkennen. Bitte von Hand eintragen.'**
   String get scanNothing;
+
+  /// No description provided for @autoDetect.
+  ///
+  /// In de, this message translates to:
+  /// **'Fahrten automatisch erkennen'**
+  String get autoDetect;
+
+  /// No description provided for @trackingAuto.
+  ///
+  /// In de, this message translates to:
+  /// **'Automatisch'**
+  String get trackingAuto;
+
+  /// No description provided for @autoDetectHow.
+  ///
+  /// In de, this message translates to:
+  /// **'AutoBuddy merkt, wenn du losfährst, und misst die Strecke auch bei geschlossener App. Die ersten paar hundert Meter können fehlen.'**
+  String get autoDetectHow;
+
+  /// No description provided for @autoDetectConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'Erkannte Fahrten zählen erst, wenn du sie bestätigst. Bus, Bahn und fremde Autos lehnst du einfach ab.'**
+  String get autoDetectConfirm;
+
+  /// No description provided for @autoDetectPrivacy.
+  ///
+  /// In de, this message translates to:
+  /// **'Dafür braucht die App den Standortzugriff „Immer“. Die Auswertung bleibt auf deinem iPhone. Beim Ausschalten werden noch nicht übernommene Aufzeichnungen gelöscht.'**
+  String get autoDetectPrivacy;
+
+  /// No description provided for @autoDetectBattery.
+  ///
+  /// In de, this message translates to:
+  /// **'Das GPS braucht Akku. Es läuft während der Fahrt und kurz zur Prüfung, wenn du dich vom Parkplatz entfernst. Wische die App nicht aus der App-Übersicht, sonst kann die Erkennung aussetzen.'**
+  String get autoDetectBattery;
+
+  /// No description provided for @autoDetectReady.
+  ///
+  /// In de, this message translates to:
+  /// **'Erkennung ist aktiv'**
+  String get autoDetectReady;
+
+  /// No description provided for @autoDetectNeedsAlways.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte erlaube in den Einstellungen unter Standort „Immer“ und „Genauer Standort“.'**
+  String get autoDetectNeedsAlways;
+
+  /// No description provided for @autoDetectedTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Fahrt erkannt'**
+  String get autoDetectedTitle;
+
+  /// No description provided for @autoDetectedBody.
+  ///
+  /// In de, this message translates to:
+  /// **'War das dein Auto? Öffne AutoBuddy und bestätige die Fahrt.'**
+  String get autoDetectedBody;
 }
 
 class _AppLocalizationsDelegate

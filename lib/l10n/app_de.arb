@@ -470,5 +470,15 @@
   "scanReceipt": "Beleg scannen",
   "scanOdometer": "Tacho fotografieren",
   "scanCheck": "Bitte kurz prüfen, ob alles stimmt.",
-  "scanNothing": "Darauf war nichts Passendes zu erkennen. Bitte von Hand eintragen."
+  "scanNothing": "Darauf war nichts Passendes zu erkennen. Bitte von Hand eintragen.",
+  "autoDetect": "Fahrten automatisch erkennen",
+  "trackingAuto": "Automatisch",
+  "autoDetectHow": "AutoBuddy merkt, wenn du losfährst, und misst die Strecke auch bei geschlossener App. Die ersten paar hundert Meter können fehlen.",
+  "autoDetectConfirm": "Erkannte Fahrten zählen erst, wenn du sie bestätigst. Bus, Bahn und fremde Autos lehnst du einfach ab.",
+  "autoDetectPrivacy": "Dafür braucht die App den Standortzugriff „Immer“. Die Auswertung bleibt auf deinem iPhone. Beim Ausschalten werden noch nicht übernommene Aufzeichnungen gelöscht.",
+  "autoDetectBattery": "Das GPS braucht Akku. Es läuft während der Fahrt und kurz zur Prüfung, wenn du dich vom Parkplatz entfernst. Wische die App nicht aus der App-Übersicht, sonst kann die Erkennung aussetzen.",
+  "autoDetectReady": "Erkennung ist aktiv",
+  "autoDetectNeedsAlways": "Bitte erlaube in den Einstellungen unter Standort „Immer“ und „Genauer Standort“.",
+  "autoDetectedTitle": "Fahrt erkannt",
+  "autoDetectedBody": "War das dein Auto? Öffne AutoBuddy und bestätige die Fahrt."
 }

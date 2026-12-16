@@ -8,7 +8,8 @@ Phase 1 und 2 sind umgesetzt, aus Phase 3 der Tracking-Kern und die GPS-Aufzeich
 
 | Was | Wie |
 |---|---|
-| 116 Flutter-Tests | Logik, lokale Datenbank, Sicherung, Sync, Aufzeichnung, Nutzerabläufe, große Schrift auf kleinem Display in 6 Sprachen |
+| 133 Flutter-Tests | Logik, lokale Datenbank, Sicherung, Sync, Aufzeichnung, Nutzerabläufe, große Schrift auf kleinem Display in 6 Sprachen |
+| 7 Swift-Tests | Beginn und Ende erkannter Fahrten, im iOS-Simulator |
 | 18 Datenbanktests | Migration und Zugriffsrechte auf PostgreSQL (PGlite) |
 | `flutter analyze` | keine Befunde |
 | Edge Function `delete-account` | nur Typprüfung, nicht ausgeführt |
@@ -42,7 +43,7 @@ Phase 1 und 2 sind umgesetzt, aus Phase 3 der Tracking-Kern und die GPS-Aufzeich
 
 ## Bekannte Einschränkungen
 
-- Keine automatische Fahrterkennung. Die App sagt das im Aufzeichnungsbildschirm.
+- Automatische Fahrterkennung nur unter iOS und noch ohne Testfahrt. Die ersten paar hundert Meter können fehlen.
 - Der KI-Assistent fehlt. Eine Schaltfläche ohne Funktion gibt es bewusst nicht.
 - Fahrzeugfotos und GPS-Verläufe werden nicht zwischen Geräten abgeglichen.
 - Kilometerbasierte Erinnerungen plant die App für den nächsten Morgen, sobald weniger als 1.000 km fehlen.

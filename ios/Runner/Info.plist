@@ -77,6 +77,10 @@
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>AutoBuddy misst damit die Strecke, solange du eine Fahrt aufzeichnest.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Mit „Immer“ erkennt AutoBuddy Fahrten auch bei geschlossener App und misst ihre Strecke. Das schaltest du selbst ein und jederzeit wieder aus.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Damit unterscheidet AutoBuddy Autofahrten von Radfahrten.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Damit fotografierst du dein Fahrzeug, Belege und den Tacho.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

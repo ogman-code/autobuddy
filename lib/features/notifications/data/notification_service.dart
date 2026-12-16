@@ -195,6 +195,9 @@ final reminderMessagesProvider = Provider<List<ScheduledMessage>>((ref) {
 });
 
 /// Hält die Systembenachrichtigungen mit dem Datenbestand synchron.
+/// Erkannte Fahrten, zu denen das System bereits eine Mitteilung gezeigt hat.
+final announcedTripsProvider = Provider<Set<String>>((ref) => {});
+
 final reminderSyncProvider = Provider<void>((ref) {
   final service = ref.watch(notificationServiceProvider);
   var queue = Future<void>.value();
@@ -204,7 +207,10 @@ final reminderSyncProvider = Provider<void>((ref) {
   ref.listen(pendingTripsProvider, (previous, next) async {
     final settings = ref.read(settingsProvider);
     if (!settings.reminderEnabled(ReminderCategory.pendingTrips)) return;
-    final known = {for (final t in previous ?? const <Trip>[]) t.id};
+    final known = {
+      for (final t in previous ?? const <Trip>[]) t.id,
+      ...ref.read(announcedTripsProvider),
+    };
     final l = lookupAppLocalizations(Locale(ref.read(languageProvider)));
     final fmt = ref.read(formattersProvider);
     for (final t in next.where((t) => !known.contains(t.id))) {

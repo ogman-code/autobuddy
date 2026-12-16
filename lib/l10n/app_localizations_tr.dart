@@ -1098,4 +1098,40 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scanNothing => 'Uygun bir bilgi bulunamadı. Lütfen elle gir.';
+
+  @override
+  String get autoDetect => 'Sürüşleri otomatik algıla';
+
+  @override
+  String get trackingAuto => 'Otomatik';
+
+  @override
+  String get autoDetectHow =>
+      'AutoBuddy yola çıktığını fark eder ve uygulama kapalıyken de mesafeyi ölçer. İlk birkaç yüz metre eksik olabilir.';
+
+  @override
+  String get autoDetectConfirm =>
+      'Algılanan sürüşler ancak sen onaylayınca sayılır. Otobüs, tren ve başka araçları reddetmen yeterli.';
+
+  @override
+  String get autoDetectPrivacy =>
+      'Bunun için konum erişiminin “Her Zaman” olması gerekir. Veriler iPhone’unda işlenir. Kapattığında henüz aktarılmamış kayıtlar silinir.';
+
+  @override
+  String get autoDetectBattery =>
+      'GPS pil kullanır. Sürüş sırasında ve park yerinden uzaklaştığında kısa bir kontrol için çalışır. Uygulamayı uygulama seçiciden kapatma, yoksa algılama durabilir.';
+
+  @override
+  String get autoDetectReady => 'Algılama etkin';
+
+  @override
+  String get autoDetectNeedsAlways =>
+      'Lütfen Ayarlar’da Konum için “Her Zaman” ve “Kesin Konum” seçeneklerini aç.';
+
+  @override
+  String get autoDetectedTitle => 'Sürüş algılandı';
+
+  @override
+  String get autoDetectedBody =>
+      'Bu senin araban mıydı? AutoBuddy’yi aç ve sürüşü onayla.';
 }

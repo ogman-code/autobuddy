@@ -13,6 +13,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../auth/presentation/auth_screens.dart';
+import '../../detection/data/trip_detector.dart';
 import '../../garage/presentation/vehicle_photo.dart';
 import '../../notifications/data/notification_service.dart';
 import '../../notifications/domain/reminder_planner.dart';
@@ -171,6 +172,12 @@ class ProfileScreen extends ConsumerWidget {
           const SizedBox(height: 20),
           PanelGroup(
             children: [
+              if (ref.watch(tripDetectorProvider).isSupported)
+                tile(
+                  Icons.sensors_rounded,
+                  l.trackingStatus,
+                  onTap: () => context.push('/settings/detection'),
+                ),
               tile(
                 Icons.notifications_rounded,
                 l.notifications,
@@ -310,6 +317,8 @@ class _AccountPanel extends ConsumerWidget {
 
 /// Entfernt alle Nutzerdaten vom Gerät.
 Future<void> wipeLocalData(WidgetRef ref) async {
+  final detector = ref.read(tripDetectorProvider);
+  if (detector.isSupported) await detector.clear();
   await ref.read(databaseProvider).wipe();
   await ref.read(photoStoreProvider).deleteAll();
   await ref.read(settingsProvider.notifier).reload();

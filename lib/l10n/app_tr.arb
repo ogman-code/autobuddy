@@ -334,5 +334,15 @@
   "scanReceipt": "Fişi tara",
   "scanOdometer": "Kilometre sayacını çek",
   "scanCheck": "Lütfen bilgilerin doğruluğunu kontrol et.",
-  "scanNothing": "Uygun bir bilgi bulunamadı. Lütfen elle gir."
+  "scanNothing": "Uygun bir bilgi bulunamadı. Lütfen elle gir.",
+  "autoDetect": "Sürüşleri otomatik algıla",
+  "trackingAuto": "Otomatik",
+  "autoDetectHow": "AutoBuddy yola çıktığını fark eder ve uygulama kapalıyken de mesafeyi ölçer. İlk birkaç yüz metre eksik olabilir.",
+  "autoDetectConfirm": "Algılanan sürüşler ancak sen onaylayınca sayılır. Otobüs, tren ve başka araçları reddetmen yeterli.",
+  "autoDetectPrivacy": "Bunun için konum erişiminin “Her Zaman” olması gerekir. Veriler iPhone’unda işlenir. Kapattığında henüz aktarılmamış kayıtlar silinir.",
+  "autoDetectBattery": "GPS pil kullanır. Sürüş sırasında ve park yerinden uzaklaştığında kısa bir kontrol için çalışır. Uygulamayı uygulama seçiciden kapatma, yoksa algılama durabilir.",
+  "autoDetectReady": "Algılama etkin",
+  "autoDetectNeedsAlways": "Lütfen Ayarlar’da Konum için “Her Zaman” ve “Kesin Konum” seçeneklerini aç.",
+  "autoDetectedTitle": "Sürüş algılandı",
+  "autoDetectedBody": "Bu senin araban mıydı? AutoBuddy’yi aç ve sürüşü onayla."
 }

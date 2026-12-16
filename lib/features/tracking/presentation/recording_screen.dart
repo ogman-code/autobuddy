@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
+import '../../detection/data/trip_detector.dart';
 import '../../garage/data/vehicle_repository.dart';
 import '../../notifications/data/notification_service.dart';
 import '../../settings/data/settings_controller.dart';
@@ -235,10 +236,14 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
             const SizedBox(height: 12),
           ],
           Text(l.recordingHint, style: context.text.bodySmall),
-          const SizedBox(height: 10),
-          Text(l.locationRationale, style: context.text.bodySmall),
-          const SizedBox(height: 10),
-          Text(l.autoDetectionInfo, style: context.text.bodySmall),
+          if (!ref.watch(settingsProvider.select((s) => s.autoDetect))) ...[
+            const SizedBox(height: 10),
+            Text(l.locationRationale, style: context.text.bodySmall),
+          ],
+          if (!ref.watch(tripDetectorProvider).isSupported) ...[
+            const SizedBox(height: 10),
+            Text(l.autoDetectionInfo, style: context.text.bodySmall),
+          ],
         ],
       ),
     );

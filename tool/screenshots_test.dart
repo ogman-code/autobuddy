@@ -136,6 +136,7 @@ void main() {
     final app = TestApp(
       settings: {if (demo) 'onboarded': '1', 'language': 'de', 'theme': theme},
     );
+    if (pages.containsKey('detection')) app.detector.isSupported = true;
     if (demo) await _demo(app);
     if (pages.containsKey('pending')) {
       await app.container
@@ -180,6 +181,7 @@ void main() {
         'maintenance': '/vehicle/CAR/maintenance',
         'record': '/record',
         'recap': '/recap',
+        'detection': '/settings/detection',
         'expense': '/expense/new',
       },
     ),

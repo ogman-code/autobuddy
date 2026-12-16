@@ -1111,4 +1111,40 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get scanNothing =>
       'Darauf war nichts Passendes zu erkennen. Bitte von Hand eintragen.';
+
+  @override
+  String get autoDetect => 'Fahrten automatisch erkennen';
+
+  @override
+  String get trackingAuto => 'Automatisch';
+
+  @override
+  String get autoDetectHow =>
+      'AutoBuddy merkt, wenn du losfährst, und misst die Strecke auch bei geschlossener App. Die ersten paar hundert Meter können fehlen.';
+
+  @override
+  String get autoDetectConfirm =>
+      'Erkannte Fahrten zählen erst, wenn du sie bestätigst. Bus, Bahn und fremde Autos lehnst du einfach ab.';
+
+  @override
+  String get autoDetectPrivacy =>
+      'Dafür braucht die App den Standortzugriff „Immer“. Die Auswertung bleibt auf deinem iPhone. Beim Ausschalten werden noch nicht übernommene Aufzeichnungen gelöscht.';
+
+  @override
+  String get autoDetectBattery =>
+      'Das GPS braucht Akku. Es läuft während der Fahrt und kurz zur Prüfung, wenn du dich vom Parkplatz entfernst. Wische die App nicht aus der App-Übersicht, sonst kann die Erkennung aussetzen.';
+
+  @override
+  String get autoDetectReady => 'Erkennung ist aktiv';
+
+  @override
+  String get autoDetectNeedsAlways =>
+      'Bitte erlaube in den Einstellungen unter Standort „Immer“ und „Genauer Standort“.';
+
+  @override
+  String get autoDetectedTitle => 'Fahrt erkannt';
+
+  @override
+  String get autoDetectedBody =>
+      'War das dein Auto? Öffne AutoBuddy und bestätige die Fahrt.';
 }

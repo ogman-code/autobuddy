@@ -41,6 +41,9 @@ class Settings {
       : supportedCurrencies.first;
   bool get onboarded => _raw['onboarded'] == '1';
   String? get selectedVehicle => _raw['selectedVehicle'];
+
+  /// Fahrterkennung im Hintergrund, nur nach ausdrücklicher Zustimmung.
+  bool get autoDetect => _raw['autoDetect'] == '1';
   bool get storeRoutes => _raw['storeRoutes'] == '1';
   int get routeRetentionDays =>
       int.tryParse(_raw['routeRetentionDays'] ?? '') ?? 90;
@@ -97,6 +100,11 @@ class SettingsController extends Notifier<Settings> {
   Future<void> completeOnboarding() async {
     await _recordConsent('terms', true);
     await _set('onboarded', '1');
+  }
+
+  Future<void> setAutoDetect(bool on) async {
+    await _recordConsent('auto_detection', on);
+    await _set('autoDetect', on ? '1' : '0');
   }
 
   /// Widerruf löscht bereits gespeicherte Verläufe sofort.

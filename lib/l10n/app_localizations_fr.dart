@@ -1109,4 +1109,40 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get scanNothing =>
       'Rien d\'exploitable trouvé. Saisis les valeurs à la main.';
+
+  @override
+  String get autoDetect => 'Détecter les trajets automatiquement';
+
+  @override
+  String get trackingAuto => 'Automatique';
+
+  @override
+  String get autoDetectHow =>
+      'AutoBuddy remarque quand tu démarres et mesure la distance même si l\'app est fermée. Les premières centaines de mètres peuvent manquer.';
+
+  @override
+  String get autoDetectConfirm =>
+      'Les trajets détectés ne comptent que si tu les confirmes. Refuse simplement le bus, le train et les autres voitures.';
+
+  @override
+  String get autoDetectPrivacy =>
+      'L\'accès à la position doit être réglé sur « Toujours ». Tout est traité sur ton iPhone. La désactivation supprime les enregistrements pas encore importés.';
+
+  @override
+  String get autoDetectBattery =>
+      'Le GPS consomme de la batterie. Il fonctionne pendant le trajet et brièvement, pour vérifier, quand tu t\'éloignes de ta place de parking. Ne ferme pas l\'app depuis le sélecteur d\'apps, sinon la détection peut s\'arrêter.';
+
+  @override
+  String get autoDetectReady => 'La détection est active';
+
+  @override
+  String get autoDetectNeedsAlways =>
+      'Dans les réglages, choisis « Toujours » pour la position et active « Position exacte ».';
+
+  @override
+  String get autoDetectedTitle => 'Trajet détecté';
+
+  @override
+  String get autoDetectedBody =>
+      'C\'était ta voiture ? Ouvre AutoBuddy et confirme le trajet.';
 }

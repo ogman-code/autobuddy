@@ -334,5 +334,15 @@
   "scanReceipt": "Scan receipt",
   "scanOdometer": "Photograph odometer",
   "scanCheck": "Please check that everything is correct.",
-  "scanNothing": "Couldn't find anything usable. Please enter it by hand."
+  "scanNothing": "Couldn't find anything usable. Please enter it by hand.",
+  "autoDetect": "Detect trips automatically",
+  "trackingAuto": "Automatic",
+  "autoDetectHow": "AutoBuddy notices when you drive off and measures the distance even when the app is closed. The first few hundred metres may be missing.",
+  "autoDetectConfirm": "Detected trips only count once you confirm them. Simply reject buses, trains and other cars.",
+  "autoDetectPrivacy": "This needs location access set to “Always”. Everything is processed on your iPhone. Turning it off deletes recordings not yet imported.",
+  "autoDetectBattery": "GPS uses battery. It runs while you drive and briefly to check when you leave your parking spot. Don't swipe the app away in the app switcher, or detection may stop.",
+  "autoDetectReady": "Detection is active",
+  "autoDetectNeedsAlways": "In Settings, please set Location to “Always” and turn on “Precise Location”.",
+  "autoDetectedTitle": "Trip detected",
+  "autoDetectedBody": "Was that your car? Open AutoBuddy and confirm the trip."
 }

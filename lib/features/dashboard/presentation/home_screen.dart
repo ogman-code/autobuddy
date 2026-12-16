@@ -6,6 +6,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
+import '../../detection/data/trip_detector.dart';
 import '../../expenses/data/expense_repository.dart';
 import '../../expenses/domain/expense_stats.dart';
 import '../../garage/data/vehicle_repository.dart';
@@ -230,12 +231,23 @@ class _TrackingLine extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final active = ref.watch(tripRecorderProvider.select((r) => r.isActive));
+    final supported = ref.watch(tripDetectorProvider).isSupported;
+    final auto =
+        supported && ref.watch(settingsProvider.select((s) => s.autoDetect));
     return _Line(
       icon: Icons.sensors_rounded,
-      iconColor: active ? context.colors.good : context.colors.textMuted,
+      iconColor: active || auto
+          ? context.colors.good
+          : context.colors.textMuted,
       label: context.l.trackingStatus,
-      value: active ? context.l.trackingRunning : context.l.trackingManual,
-      onTap: () => context.push('/record'),
+      value: active
+          ? context.l.trackingRunning
+          : auto
+          ? context.l.trackingAuto
+          : context.l.trackingManual,
+      onTap: () => context.push(
+        supported && !active ? '/settings/detection' : '/record',
+      ),
     );
   }
 }

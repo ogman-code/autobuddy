@@ -35,7 +35,8 @@
 - [~] GPS-Aufzeichnung nach manuellem Start, auch bei gesperrtem Bildschirm
 - [ ] Testfahrten auf echten Android- und iOS-Geräten, Schwellenwerte justieren
 - [ ] Android: Activity Recognition und Bluetooth-Verbindungen als native Auslöser
-- [ ] iOS: Core Motion, Significant Location Change, BLE-Regionen
+- [~] iOS: Erkennung über Significant Location Change, Parkplatz-Region und Core Motion (ohne Testfahrt)
+- [ ] iOS: Auto über Bluetooth oder CarPlay wiedererkennen
 - [ ] Bildschirm „Was kann mein Gerät?“ (Capability-Erkennung) und Geräte koppeln
 - [ ] Hintergrund-Standort: Store-Begründung und Einwilligungsdialog
 - [ ] Vom Hersteller erzwungene Akku-Sparmodi erkennen und erklären

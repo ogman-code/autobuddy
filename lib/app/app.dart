@@ -12,6 +12,8 @@ import '../core/widgets/common.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/auth/presentation/auth_screens.dart';
 import '../features/dashboard/presentation/home_screen.dart';
+import '../features/detection/data/trip_detector.dart';
+import '../features/detection/presentation/detection_screen.dart';
 import '../features/expenses/data/expense_repository.dart';
 import '../features/expenses/presentation/costs_screen.dart';
 import '../features/expenses/presentation/expense_form_screen.dart';
@@ -154,6 +156,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const NotificationSettingsScreen(),
       ),
       GoRoute(
+        path: '/settings/detection',
+        builder: (_, _) => const DetectionScreen(),
+      ),
+      GoRoute(
         path: '/settings/privacy',
         builder: (_, _) => const PrivacyScreen(),
       ),
@@ -251,6 +257,7 @@ class AutoBuddyApp extends ConsumerStatefulWidget {
 
 class _AutoBuddyAppState extends ConsumerState<AutoBuddyApp> {
   StreamSubscription<void>? _recovery;
+  late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
@@ -259,7 +266,10 @@ class _AutoBuddyAppState extends ConsumerState<AutoBuddyApp> {
         .read(authRepositoryProvider)
         ?.passwordRecovery
         .listen((_) => ref.read(routerProvider).go('/auth/new-password'));
+    final importer = ref.read(detectedTripImporterProvider);
+    _lifecycle = AppLifecycleListener(onResume: importer.run);
     unawaited(_housekeeping());
+    unawaited(importer.run());
   }
 
   Future<void> _housekeeping() async {
@@ -273,6 +283,7 @@ class _AutoBuddyAppState extends ConsumerState<AutoBuddyApp> {
 
   @override
   void dispose() {
+    _lifecycle.dispose();
     _recovery?.cancel();
     super.dispose();
   }
@@ -282,6 +293,7 @@ class _AutoBuddyAppState extends ConsumerState<AutoBuddyApp> {
     // Laufen unabhängig vom sichtbaren Bildschirm.
     ref.watch(reminderSyncProvider);
     ref.watch(surfaceSyncProvider);
+    ref.watch(detectionSyncProvider);
     ref.watch(syncControllerProvider.select((_) => null));
     final theme = ref.watch(settingsProvider.select((s) => s.theme));
     return MaterialApp.router(

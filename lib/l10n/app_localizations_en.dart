@@ -1104,4 +1104,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scanNothing =>
       'Couldn\'t find anything usable. Please enter it by hand.';
+
+  @override
+  String get autoDetect => 'Detect trips automatically';
+
+  @override
+  String get trackingAuto => 'Automatic';
+
+  @override
+  String get autoDetectHow =>
+      'AutoBuddy notices when you drive off and measures the distance even when the app is closed. The first few hundred metres may be missing.';
+
+  @override
+  String get autoDetectConfirm =>
+      'Detected trips only count once you confirm them. Simply reject buses, trains and other cars.';
+
+  @override
+  String get autoDetectPrivacy =>
+      'This needs location access set to “Always”. Everything is processed on your iPhone. Turning it off deletes recordings not yet imported.';
+
+  @override
+  String get autoDetectBattery =>
+      'GPS uses battery. It runs while you drive and briefly to check when you leave your parking spot. Don\'t swipe the app away in the app switcher, or detection may stop.';
+
+  @override
+  String get autoDetectReady => 'Detection is active';
+
+  @override
+  String get autoDetectNeedsAlways =>
+      'In Settings, please set Location to “Always” and turn on “Precise Location”.';
+
+  @override
+  String get autoDetectedTitle => 'Trip detected';
+
+  @override
+  String get autoDetectedBody =>
+      'Was that your car? Open AutoBuddy and confirm the trip.';
 }
