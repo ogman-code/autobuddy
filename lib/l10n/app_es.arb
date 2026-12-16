@@ -330,5 +330,9 @@
   "recapConsumption": "Consumo",
   "recapChange": "{value} frente al período anterior",
   "recapEarth": "Es el {value} % de una vuelta a la Tierra",
-  "share": "Compartir"
+  "share": "Compartir",
+  "scanReceipt": "Escanear recibo",
+  "scanOdometer": "Fotografiar el cuentakilómetros",
+  "scanCheck": "Comprueba que todo sea correcto.",
+  "scanNothing": "No se encontró nada útil. Introdúcelo a mano."
 }

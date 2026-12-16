@@ -1092,4 +1092,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get share => 'Condividi';
+
+  @override
+  String get scanReceipt => 'Scansiona scontrino';
+
+  @override
+  String get scanOdometer => 'Fotografa il contachilometri';
+
+  @override
+  String get scanCheck => 'Controlla che sia tutto corretto.';
+
+  @override
+  String get scanNothing => 'Nessun dato utile trovato. Inseriscilo a mano.';
 }

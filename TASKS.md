@@ -45,7 +45,8 @@
 - [ ] AutoBuddy AI über Edge Function mit Kontingent und Kostenbremse, Schaltfläche in der App
 - [ ] Warnleuchten-Scanner
 - [ ] Fahrzeugakte mit privatem Speicher (Bucket und Policies sind angelegt)
-- [ ] OCR für Tacho und Rechnungen
+- [~] OCR für Tacho und Belege unter iOS, auf dem Gerät
+- [ ] OCR für Android
 - [ ] Parkplatz-Finder
 - [ ] Export als PDF und CSV
 

@@ -8,6 +8,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/form_fields.dart';
 import '../../garage/data/vehicle_repository.dart';
+import '../../scan/data/text_scanner.dart';
+import '../../scan/domain/scan_parser.dart';
 import '../../settings/data/settings_controller.dart';
 import '../data/expense_repository.dart';
 import '../domain/expense_stats.dart';
@@ -124,6 +126,30 @@ class _ExpenseFormState extends ConsumerState<ExpenseFormScreen> {
     if (ok && mounted) context.pop();
   }
 
+  void _applyScan(List<ScanLine> lines) {
+    final now = DateTime.now();
+    final scan = ReceiptParser.parse(
+      lines,
+      now: now,
+      monthFirst: _currency == 'USD',
+    );
+    if (scan.isEmpty) return showMessage(context, context.l.scanNothing);
+    setState(() {
+      if (scan.amount case final a?) _amount.text = _plain(a);
+      if (scan.quantity case final q?) {
+        _category = scan.unit == 'kWh'
+            ? ExpenseCategory.charging
+            : ExpenseCategory.fuel;
+        _unit = scan.unit == 'kWh' ? null : scan.unit;
+        _quantity.text = _plain(q);
+      }
+      if (scan.date case final d?) {
+        _date = DateUtils.isSameDay(d, now) ? now : d;
+      }
+    });
+    showMessage(context, context.l.scanCheck);
+  }
+
   Future<void> _delete() async {
     if (!await confirmDelete(context) || !mounted) return;
     final ok = await guarded(
@@ -137,11 +163,16 @@ class _ExpenseFormState extends ConsumerState<ExpenseFormScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     final charging = _category == ExpenseCategory.charging;
+    final canScan = _old == null && ref.watch(textScannerProvider).isSupported;
     return FormPage(
       title: _old == null ? l.addExpense : l.editExpense,
       onSave: _save,
       onDelete: _old == null ? null : _delete,
       children: [
+        if (canScan) ...[
+          ScanButton(label: l.scanReceipt, onScanned: _applyScan),
+          const SizedBox(height: 20),
+        ],
         NumberField(
           controller: _amount,
           label: l.amount,
@@ -152,10 +183,12 @@ class _ExpenseFormState extends ConsumerState<ExpenseFormScreen> {
           large: true,
           min: .01,
           max: 10000000,
-          autofocus: _old == null,
+          // Sonst verdeckt die Tastatur gleich das halbe Formular.
+          autofocus: _old == null && !canScan,
         ),
         fieldGap,
         ChoiceField(
+          key: ValueKey(_category),
           label: l.category,
           value: _category,
           options: ExpenseCategory.values,

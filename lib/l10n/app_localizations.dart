@@ -2088,6 +2088,30 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Teilen'**
   String get share;
+
+  /// No description provided for @scanReceipt.
+  ///
+  /// In de, this message translates to:
+  /// **'Beleg scannen'**
+  String get scanReceipt;
+
+  /// No description provided for @scanOdometer.
+  ///
+  /// In de, this message translates to:
+  /// **'Tacho fotografieren'**
+  String get scanOdometer;
+
+  /// No description provided for @scanCheck.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte kurz prüfen, ob alles stimmt.'**
+  String get scanCheck;
+
+  /// No description provided for @scanNothing.
+  ///
+  /// In de, this message translates to:
+  /// **'Darauf war nichts Passendes zu erkennen. Bitte von Hand eintragen.'**
+  String get scanNothing;
 }
 
 class _AppLocalizationsDelegate

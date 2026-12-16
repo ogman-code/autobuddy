@@ -12,6 +12,7 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    ScanChannel.register(with: engineBridge.applicationRegistrar.messenger())
     SurfaceChannel.register(with: engineBridge.applicationRegistrar.messenger())
   }
 }

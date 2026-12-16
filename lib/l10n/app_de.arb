@@ -466,5 +466,9 @@
       }
     }
   },
-  "share": "Teilen"
+  "share": "Teilen",
+  "scanReceipt": "Beleg scannen",
+  "scanOdometer": "Tacho fotografieren",
+  "scanCheck": "Bitte kurz prüfen, ob alles stimmt.",
+  "scanNothing": "Darauf war nichts Passendes zu erkennen. Bitte von Hand eintragen."
 }

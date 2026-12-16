@@ -1096,4 +1096,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get share => 'Partager';
+
+  @override
+  String get scanReceipt => 'Scanner le reçu';
+
+  @override
+  String get scanOdometer => 'Photographier le compteur';
+
+  @override
+  String get scanCheck => 'Vérifie que tout est correct.';
+
+  @override
+  String get scanNothing =>
+      'Rien d\'exploitable trouvé. Saisis les valeurs à la main.';
 }

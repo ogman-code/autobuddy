@@ -7,6 +7,7 @@ import 'package:autobuddy/features/maintenance/data/maintenance_repository.dart'
 import 'package:autobuddy/features/maintenance/domain/maintenance_schedule.dart';
 import 'package:autobuddy/features/mileage/domain/odometer_calculator.dart';
 import 'package:autobuddy/features/recap/presentation/recap_screen.dart';
+import 'package:autobuddy/features/scan/domain/scan_parser.dart';
 import 'package:autobuddy/features/tracking/data/location_source.dart';
 import 'package:autobuddy/features/trips/data/trip_repository.dart';
 import 'package:drift/drift.dart' show Value;
@@ -181,6 +182,54 @@ void main() {
     await tapText(tester, 'Speichern');
     expect(find.textContaining('72,40'), findsWidgets);
     expect(find.text('Zu wenig Daten'), findsWidgets);
+    await finish(tester);
+  });
+
+  testWidgets('Beleg-Scan füllt das Formular, speichern muss der Nutzer', (
+    tester,
+  ) async {
+    await start(tester);
+    await golf();
+    app.scanner
+      ..isSupported = true
+      ..lines = const [
+        ScanLine('42,61 l', x: 0, y: .1),
+        ScanLine('1,699 EUR/l', x: 0, y: .2),
+        ScanLine('Gesamt 72,39', x: 0, y: .3),
+      ];
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Kosten');
+    await tapText(tester, 'Kosten erfassen');
+    await tapText(tester, 'Beleg scannen');
+    await tapText(tester, 'Foto aufnehmen');
+    expect(find.text('72,39'), findsOneWidget);
+    expect(find.text('42,61'), findsOneWidget);
+    expect(await app.db.select(app.db.expenses).get(), isEmpty);
+    await tapText(tester, 'Speichern');
+    expect(
+      (await app.db.select(app.db.expenses).get()).single.amountMinor,
+      7239,
+    );
+    await finish(tester);
+  });
+
+  testWidgets('Tachofoto übernimmt den Stand ins Feld', (tester) async {
+    await start(tester);
+    await golf();
+    app.scanner
+      ..isSupported = true
+      ..lines = const [
+        ScanLine('12:45', x: 0, y: .1),
+        ScanLine('10120 km', x: 0, y: .5),
+      ];
+    await tester.pumpAndSettle();
+    app.now = app.now.add(const Duration(days: 1));
+    await tester.tap(find.text('10.000'));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Tacho fotografieren');
+    await tapText(tester, 'Aus Galerie wählen');
+    await tapText(tester, 'Speichern');
+    expect(find.text('10.120'), findsOneWidget);
     await finish(tester);
   });
 

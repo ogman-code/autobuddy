@@ -330,5 +330,9 @@
   "recapConsumption": "Tüketim",
   "recapChange": "Önceki döneme göre {value}",
   "recapEarth": "Dünya çevresinin %{value} kadarı",
-  "share": "Paylaş"
+  "share": "Paylaş",
+  "scanReceipt": "Fişi tara",
+  "scanOdometer": "Kilometre sayacını çek",
+  "scanCheck": "Lütfen bilgilerin doğruluğunu kontrol et.",
+  "scanNothing": "Uygun bir bilgi bulunamadı. Lütfen elle gir."
 }

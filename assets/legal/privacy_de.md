@@ -24,7 +24,7 @@ Nur wenn du „Streckenverläufe speichern“ einschaltest, bleiben die Punkte f
 
 ## Kamera und Fotos
 
-Der Zugriff dient allein dem Fahrzeugfoto, das du selbst auswählst oder aufnimmst.
+Der Zugriff dient dem Fahrzeugfoto sowie dem Auslesen von Belegen und Tacho. Es geht nur um Bilder, die du selbst auswählst oder aufnimmst. Belege und Tachofotos wertet dein Gerät selbst aus; AutoBuddy überträgt und speichert diese Bilder nicht, sondern nur die Werte, die du übernimmst.
 
 ## Speicherdauer
 

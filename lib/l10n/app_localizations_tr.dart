@@ -1086,4 +1086,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get share => 'Paylaş';
+
+  @override
+  String get scanReceipt => 'Fişi tara';
+
+  @override
+  String get scanOdometer => 'Kilometre sayacını çek';
+
+  @override
+  String get scanCheck => 'Lütfen bilgilerin doğruluğunu kontrol et.';
+
+  @override
+  String get scanNothing => 'Uygun bir bilgi bulunamadı. Lütfen elle gir.';
 }

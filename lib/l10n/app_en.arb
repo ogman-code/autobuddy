@@ -330,5 +330,9 @@
   "recapConsumption": "Consumption",
   "recapChange": "{value} vs. the period before",
   "recapEarth": "That's {value}% of the way around the Earth",
-  "share": "Share"
+  "share": "Share",
+  "scanReceipt": "Scan receipt",
+  "scanOdometer": "Photograph odometer",
+  "scanCheck": "Please check that everything is correct.",
+  "scanNothing": "Couldn't find anything usable. Please enter it by hand."
 }

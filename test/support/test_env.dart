@@ -7,6 +7,8 @@ import 'package:autobuddy/core/providers.dart';
 import 'package:autobuddy/core/sync/sync_engine.dart';
 import 'package:autobuddy/features/garage/presentation/vehicle_photo.dart';
 import 'package:autobuddy/features/notifications/data/notification_service.dart';
+import 'package:autobuddy/features/scan/data/text_scanner.dart';
+import 'package:autobuddy/features/scan/domain/scan_parser.dart';
 import 'package:autobuddy/features/settings/data/settings_controller.dart';
 import 'package:autobuddy/features/surfaces/data/surface_sync.dart';
 import 'package:autobuddy/features/tracking/data/location_source.dart';
@@ -15,6 +17,7 @@ import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 
 AppDatabase memoryDatabase() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -51,6 +54,15 @@ class FakeSurfaces implements SurfaceService {
   Future<void> updateWidget(String? json) async => widgets.add(json);
   @override
   Future<void> updateTrip(Map<String, Object>? trip) async => trips.add(trip);
+}
+
+class FakeScanner implements TextScanner {
+  @override
+  bool isSupported = false;
+  List<ScanLine>? lines;
+
+  @override
+  Future<List<ScanLine>?> scan(ImageSource source) async => lines;
 }
 
 class FakeLocation implements LocationSource {
@@ -138,6 +150,7 @@ class TestApp {
           settings ?? {'onboarded': '1', 'language': 'de', 'theme': 'dark'},
         ),
         notificationServiceProvider.overrideWithValue(notifications),
+        textScannerProvider.overrideWithValue(scanner),
         surfaceServiceProvider.overrideWithValue(surfaces),
         locationSourceProvider.overrideWithValue(location),
         photoStoreProvider.overrideWithValue(
@@ -149,6 +162,7 @@ class TestApp {
 
   final AppDatabase db = memoryDatabase();
   final FakeNotifications notifications = FakeNotifications();
+  final FakeScanner scanner = FakeScanner();
   final FakeSurfaces surfaces = FakeSurfaces();
   final FakeLocation location = FakeLocation();
   DateTime now;

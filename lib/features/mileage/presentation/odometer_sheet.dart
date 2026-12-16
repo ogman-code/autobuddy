@@ -5,6 +5,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/form_fields.dart';
 import '../../garage/data/vehicle_repository.dart';
+import '../../scan/data/text_scanner.dart';
+import '../../scan/domain/scan_parser.dart';
 import '../../settings/data/settings_controller.dart';
 
 /// Tachostand eingeben oder korrigieren.
@@ -29,6 +31,9 @@ class _OdometerSheetState extends ConsumerState<_OdometerSheet> {
   final _form = GlobalKey<FormState>();
   final _value = TextEditingController();
   bool _busy = false;
+
+  /// Im Fenster statt als Einblendung, die läge dahinter.
+  String? _scanHint;
 
   @override
   void dispose() {
@@ -63,9 +68,26 @@ class _OdometerSheetState extends ConsumerState<_OdometerSheet> {
     if (ok) Navigator.pop(context);
   }
 
+  void _applyScan(List<ScanLine> lines) {
+    final fmt = ref.read(formattersProvider);
+    final odo = ref.read(odometerProvider(widget.vehicleId));
+    int? units(int? meters) =>
+        meters == null ? null : (meters / fmt.metersPerUnit).floor();
+    final value = OdometerParser.parse(
+      lines,
+      atLeast: units(odo?.anchor.readingM),
+      expected: units(odo?.estimatedM),
+    );
+    setState(() {
+      if (value != null) _value.text = '$value';
+      _scanHint = value == null ? context.l.scanNothing : context.l.scanCheck;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    final canScan = ref.watch(textScannerProvider).isSupported;
     final fmt = ref.watch(formattersProvider);
     final odo = ref.watch(odometerProvider(widget.vehicleId));
     return SingleChildScrollView(
@@ -90,10 +112,21 @@ class _OdometerSheetState extends ConsumerState<_OdometerSheet> {
               locale: fmt.locale,
               suffix: fmt.distanceUnit,
               required: true,
-              autofocus: true,
+              autofocus: !canScan,
               large: true,
               max: 5000000,
             ),
+            if (canScan) ...[
+              const SizedBox(height: 12),
+              ScanButton(label: l.scanOdometer, onScanned: _applyScan),
+            ],
+            if (_scanHint case final hint?) ...[
+              const SizedBox(height: 10),
+              Semantics(
+                liveRegion: true,
+                child: Text(hint, style: context.text.bodyMedium),
+              ),
+            ],
             if (odo != null) ...[
               const SizedBox(height: 14),
               Text(
