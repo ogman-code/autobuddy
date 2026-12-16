@@ -69,7 +69,7 @@
 
 ## Phase 7: Veröffentlichung
 
-- [ ] App-Icon und Startbildschirm (derzeit Flutter-Standard)
+- [x] App-Icon und Startbildschirm (`swift tool/icons.swift`)
 - [ ] Release-Signierung, endgültige App-ID
 - [x] iOS-Build auf dem Mac
 - [ ] Server-Push über FCM und APNs
