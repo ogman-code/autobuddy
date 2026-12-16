@@ -9,6 +9,7 @@ import '../../../core/format/formatters.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/form_fields.dart';
+import '../../documents/data/document_repository.dart';
 import '../../maintenance/data/maintenance_repository.dart';
 import '../../maintenance/domain/maintenance_schedule.dart';
 import '../../settings/data/settings_controller.dart';
@@ -151,6 +152,7 @@ class _VehicleFormState extends ConsumerState<VehicleFormScreen> {
     if (!ok || !mounted) return;
     final done = await guarded(context, () async {
       await ref.read(vehicleRepositoryProvider).delete(_old!.id);
+      await ref.read(documentRepositoryProvider).cleanUp();
       if (_old.photoFile != null) {
         await ref.read(photoStoreProvider).delete(_old.photoFile!);
       }

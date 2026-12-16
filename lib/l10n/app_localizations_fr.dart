@@ -287,7 +287,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteVehicleBody =>
-      'Les trajets, entretiens et coûts de ce véhicule seront aussi supprimés.';
+      'Les trajets, entretiens, coûts et documents de ce véhicule seront aussi supprimés.';
 
   @override
   String get fuelPetrol => 'Essence';
@@ -1028,7 +1028,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backupHint =>
-      'Conserve le fichier hors du téléphone, par exemple sur Google Drive ou iCloud. Il n\'est pas chiffré et contient l\'immatriculation et le VIN. Les itinéraires GPS n\'y figurent pas.';
+      'Conserve le fichier hors du téléphone, par exemple sur Google Drive ou iCloud. Il n\'est pas chiffré et contient l\'immatriculation, le VIN et les documents du dossier du véhicule. Les itinéraires GPS n\'y figurent pas.';
 
   @override
   String get backupCreate => 'Créer une sauvegarde';
@@ -1145,4 +1145,121 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get autoDetectedBody =>
       'C\'était ta voiture ? Ouvre AutoBuddy et confirme le trajet.';
+
+  @override
+  String get documents => 'Dossier du véhicule';
+
+  @override
+  String get documentsHint => 'Factures, carnet d\'entretien, assurance';
+
+  @override
+  String documentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documents',
+      one: '1 document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get documentsEmptyTitle => 'Aucun document';
+
+  @override
+  String get documentsEmptyBody =>
+      'Range factures, carnet d\'entretien ou rapport de contrôle technique. Tout est réuni, aussi pour une vente future.';
+
+  @override
+  String get documentsLocal =>
+      'Les documents restent uniquement sur cet appareil. Ils font partie de ta sauvegarde, mais ne sont pas synchronisés avec un compte.';
+
+  @override
+  String get addDocument => 'Ajouter un document';
+
+  @override
+  String get editDocument => 'Modifier le document';
+
+  @override
+  String get documentScan => 'Scanner un document';
+
+  @override
+  String get documentFile => 'Choisir un fichier';
+
+  @override
+  String get documentUnsupported =>
+      'Formats possibles : PDF, JPG et PNG jusqu\'à 20 Mo.';
+
+  @override
+  String get documentMissing => 'Le fichier n\'est plus sur cet appareil.';
+
+  @override
+  String get documentOpen => 'Voir le document';
+
+  @override
+  String get dcInvoice => 'Facture';
+
+  @override
+  String get dcServiceBook => 'Carnet d\'entretien';
+
+  @override
+  String get dcInspection => 'Contrôle technique';
+
+  @override
+  String get dcRegistration => 'Certificat d\'immatriculation';
+
+  @override
+  String get dcTitle => 'Titre de propriété';
+
+  @override
+  String get dcPurchase => 'Contrat d\'achat';
+
+  @override
+  String get dcWarranty => 'Garantie';
+
+  @override
+  String get report => 'Dossier de vente';
+
+  @override
+  String get reportBody =>
+      'Réunit les données du véhicule, l\'historique du kilométrage, les entretiens et les documents choisis dans un seul PDF. Tu le vois avant de le partager.';
+
+  @override
+  String get reportIds => 'Immatriculation et VIN';
+
+  @override
+  String get reportCosts => 'Coûts d\'atelier avec montants';
+
+  @override
+  String get reportNotes => 'Notes sur les entretiens et coûts';
+
+  @override
+  String get reportDocuments => 'Joindre des documents';
+
+  @override
+  String get reportPrivacy =>
+      'Les factures indiquent souvent nom et adresse. Vérifie le dossier avant de le transmettre.';
+
+  @override
+  String get reportCreate => 'Créer le PDF';
+
+  @override
+  String get reportSeparate =>
+      'Les PDF impossibles à insérer sont partagés séparément.';
+
+  @override
+  String get reportMileage => 'Historique du kilométrage';
+
+  @override
+  String get reportAttachments => 'Annexes';
+
+  @override
+  String reportDisclaimer(String date) {
+    return 'Créé avec AutoBuddy le $date. Toutes les indications reposent sur des saisies personnelles et n\'ont pas été vérifiées.';
+  }
+
+  @override
+  String signOutDocuments(String documents) {
+    return 'Attention : le dossier du véhicule ($documents) se trouve uniquement sur cet appareil et sera perdu à la déconnexion. Fais d\'abord une sauvegarde.';
+  }
 }

@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:autobuddy/app/app.dart';
 import 'package:autobuddy/core/database/app_database.dart';
+import 'package:autobuddy/features/documents/data/document_repository.dart';
 import 'package:autobuddy/features/garage/data/vehicle_repository.dart';
 import 'package:autobuddy/features/maintenance/data/maintenance_repository.dart';
 import 'package:autobuddy/features/maintenance/domain/maintenance_schedule.dart';
@@ -233,6 +235,66 @@ void main() {
     await finish(tester);
   });
 
+  testWidgets('Dokument ablegen, ansehen und in die Verkaufsmappe nehmen', (
+    tester,
+  ) async {
+    await start(tester);
+    final car = await golf();
+    final scan = File('${Directory.systemTemp.path}/autobuddy_scan.pdf')
+      ..writeAsStringSync('%PDF-1.7 Scan');
+    app.documents.picked = scan;
+
+    /// Dateizugriffe laufen außerhalb der simulierten Zeit.
+    Future<void> io() async {
+      for (var i = 0; i < 8; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 40)),
+        );
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+    }
+
+    unawaited(
+      app.container.read(routerProvider).push('/vehicle/$car/documents'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Noch keine Dokumente'), findsOneWidget);
+
+    await tester.tap(find.text('Dokument hinzufügen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Dokument scannen'));
+    await io();
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Bezeichnung'),
+      'Bremsen vorn',
+    );
+    await tester.tap(find.text('Speichern'));
+    await io();
+    expect(find.text('Bremsen vorn'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(scan.existsSync(), isFalse);
+
+    await tester.tap(find.text('Bremsen vorn'));
+    await io();
+    expect(app.documents.previewed, ['Bremsen vorn']);
+
+    await tester.tap(find.text('Verkaufsmappe'));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widgetList<SwitchListTile>(find.byType(SwitchListTile))
+          .map((s) => s.value),
+      everyElement(isFalse),
+    );
+    await tester.tap(find.text('PDF erstellen'));
+    await io();
+    expect(app.documents.previewed.last, 'Verkaufsmappe');
+    expect(app.documents.appended, hasLength(1));
+    expect(String.fromCharCodes(app.documents.content!.take(5)), '%PDF-');
+    await tester.runAsync(app.container.read(documentStoreProvider).deleteAll);
+    await finish(tester);
+  });
+
   testWidgets('TÜV-Termin plant Erinnerungen, Abschalten entfernt sie', (
     tester,
   ) async {
@@ -315,6 +377,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(RecapScreen), findsOneWidget);
       expect(tester.takeException(), isNull);
+      for (final page in ['documents', 'report']) {
+        unawaited(
+          app.container.read(routerProvider).push('/vehicle/$car/$page'),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      }
       await finish(tester);
     });
   }

@@ -287,7 +287,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deleteVehicleBody =>
-      'Fahrten, Wartungen und Kosten dieses Fahrzeugs werden ebenfalls gelöscht.';
+      'Fahrten, Wartungen, Kosten und Dokumente dieses Fahrzeugs werden ebenfalls gelöscht.';
 
   @override
   String get fuelPetrol => 'Benzin';
@@ -1029,7 +1029,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get backupHint =>
-      'Speichere die Datei außerhalb des Handys, zum Beispiel in Google Drive oder iCloud. Sie ist nicht verschlüsselt und enthält auch Kennzeichen und FIN. GPS-Verläufe sind nicht dabei.';
+      'Speichere die Datei außerhalb des Handys, zum Beispiel in Google Drive oder iCloud. Sie ist nicht verschlüsselt und enthält auch Kennzeichen, FIN und die Dokumente der Fahrzeugakte. GPS-Verläufe sind nicht dabei.';
 
   @override
   String get backupCreate => 'Sicherung erstellen';
@@ -1147,4 +1147,121 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get autoDetectedBody =>
       'War das dein Auto? Öffne AutoBuddy und bestätige die Fahrt.';
+
+  @override
+  String get documents => 'Fahrzeugakte';
+
+  @override
+  String get documentsHint => 'Rechnungen, Serviceheft, Versicherung';
+
+  @override
+  String documentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Dokumente',
+      one: '1 Dokument',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get documentsEmptyTitle => 'Noch keine Dokumente';
+
+  @override
+  String get documentsEmptyBody =>
+      'Lege Rechnungen, Serviceheft oder TÜV-Bericht ab. So hast du alles beisammen, auch für einen späteren Verkauf.';
+
+  @override
+  String get documentsLocal =>
+      'Dokumente liegen nur auf diesem Gerät. Sie sind in deiner Sicherung enthalten, werden aber nicht mit einem Konto abgeglichen.';
+
+  @override
+  String get addDocument => 'Dokument hinzufügen';
+
+  @override
+  String get editDocument => 'Dokument bearbeiten';
+
+  @override
+  String get documentScan => 'Dokument scannen';
+
+  @override
+  String get documentFile => 'Datei wählen';
+
+  @override
+  String get documentUnsupported => 'Möglich sind PDF, JPG und PNG bis 20 MB.';
+
+  @override
+  String get documentMissing =>
+      'Die Datei ist auf diesem Gerät nicht mehr vorhanden.';
+
+  @override
+  String get documentOpen => 'Dokument ansehen';
+
+  @override
+  String get dcInvoice => 'Rechnung';
+
+  @override
+  String get dcServiceBook => 'Serviceheft';
+
+  @override
+  String get dcInspection => 'TÜV-Bericht';
+
+  @override
+  String get dcRegistration => 'Fahrzeugschein';
+
+  @override
+  String get dcTitle => 'Fahrzeugbrief';
+
+  @override
+  String get dcPurchase => 'Kaufvertrag';
+
+  @override
+  String get dcWarranty => 'Garantie';
+
+  @override
+  String get report => 'Verkaufsmappe';
+
+  @override
+  String get reportBody =>
+      'Fasst Fahrzeugdaten, Kilometerverlauf, Wartungen und die gewählten Dokumente in einer PDF-Datei zusammen. Du siehst sie, bevor du sie teilst.';
+
+  @override
+  String get reportIds => 'Kennzeichen und FIN';
+
+  @override
+  String get reportCosts => 'Werkstattkosten mit Beträgen';
+
+  @override
+  String get reportNotes => 'Notizen zu Wartungen und Kosten';
+
+  @override
+  String get reportDocuments => 'Dokumente anhängen';
+
+  @override
+  String get reportPrivacy =>
+      'Auf Rechnungen stehen oft Name und Anschrift. Sieh die Mappe durch, bevor du sie weitergibst.';
+
+  @override
+  String get reportCreate => 'PDF erstellen';
+
+  @override
+  String get reportSeparate =>
+      'Nicht einfügbare PDF-Dateien werden einzeln geteilt.';
+
+  @override
+  String get reportMileage => 'Kilometerverlauf';
+
+  @override
+  String get reportAttachments => 'Anhang';
+
+  @override
+  String reportDisclaimer(String date) {
+    return 'Erstellt mit AutoBuddy am $date. Alle Angaben beruhen auf eigenen Eintragungen und wurden nicht geprüft.';
+  }
+
+  @override
+  String signOutDocuments(String documents) {
+    return 'Achtung: Die Fahrzeugakte ($documents) liegt nur auf diesem Gerät und geht beim Abmelden verloren. Erstelle vorher eine Sicherung.';
+  }
 }

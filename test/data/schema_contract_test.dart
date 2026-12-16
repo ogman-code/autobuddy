@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:autobuddy/features/documents/domain/document_types.dart';
 import 'package:autobuddy/features/expenses/domain/expense_stats.dart';
 import 'package:autobuddy/features/garage/data/vehicle_repository.dart';
 import 'package:autobuddy/features/mileage/domain/odometer_calculator.dart';
@@ -51,5 +52,12 @@ void main() {
     check('trips', MileageSource.values);
     check('expenses', ExpenseCategory.values);
     check('expenses', Recurrence.values);
+    for (final c in DocumentCategory.values) {
+      expect(table('documents'), contains("'${c.wire}'"));
+    }
+    for (final f in DocumentFormat.values) {
+      expect(table('documents'), contains("'${f.mime}'"));
+    }
+    expect(table('documents'), contains('$maxDocumentBytes'));
   });
 }

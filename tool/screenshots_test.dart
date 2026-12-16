@@ -97,6 +97,29 @@ Future<void> _demo(TestApp app) async {
       recurrence: recurrence,
     );
   }
+  for (final (category, title, mime, size, date) in [
+    ('invoice', 'Bremsen vorn erneuert', 'application/pdf', 412000, 4),
+    ('invoice', 'Ölwechsel und Filter', 'application/pdf', 287000, 2),
+    ('service_book', 'Serviceheft komplett', 'application/pdf', 3400000, 1),
+    ('insurance', 'Versicherungsschein 2026', 'image/jpeg', 640000, 1),
+  ]) {
+    await app.db
+        .into(app.db.documents)
+        .insert(
+          DocumentsCompanion.insert(
+            id: title,
+            createdAt: today,
+            updatedAt: today,
+            vehicleId: car,
+            category: category,
+            title: title,
+            mimeType: mime,
+            sizeBytes: size,
+            issuedAt: Value(DateTime(2026, date, 10, 12)),
+            fileName: title,
+          ),
+        );
+  }
   app.now = today;
   final trips = app.container.read(tripRepositoryProvider);
   for (final (hours, km, category, from, to) in [
@@ -180,6 +203,8 @@ void main() {
         'costs': '/costs',
         'maintenance': '/vehicle/CAR/maintenance',
         'record': '/record',
+        'documents': '/vehicle/CAR/documents',
+        'report': '/vehicle/CAR/report',
         'recap': '/recap',
         'detection': '/settings/detection',
         'expense': '/expense/new',

@@ -129,6 +129,23 @@ class ChargingLogs extends Table with SyncColumns {
   IntColumn get odometerM => integer().nullable()();
 }
 
+/// Dokumente der Fahrzeugakte. Bleiben vorerst auf dem Gerät: Der Abgleich
+/// überträgt nur Zeilen, keine Dateien. `category` und `mimeType` verwenden
+/// schon die Werte des Servers.
+class Documents extends Table with SyncColumns {
+  TextColumn get vehicleId => text().references(Vehicles, #id)();
+  TextColumn get category => text()();
+  TextColumn get title => text()();
+  TextColumn get mimeType => text()();
+  IntColumn get sizeBytes => integer()();
+
+  /// Datum auf dem Dokument, nicht das der Ablage.
+  DateTimeColumn get issuedAt => dateTime().nullable()();
+
+  /// Dateiname im Dokumentenordner der App.
+  TextColumn get fileName => text()();
+}
+
 /// Nachweis über erteilte und widerrufene Einwilligungen. Wird nur ergänzt.
 class ConsentRecords extends Table with SyncColumns {
   TextColumn get kind => text()();
@@ -157,6 +174,7 @@ class AppSettings extends Table {
     Expenses,
     FuelLogs,
     ChargingLogs,
+    Documents,
     ConsentRecords,
     AppSettings,
   ],
@@ -167,7 +185,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.onDevice() : super(driftDatabase(name: 'autobuddy'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -181,6 +199,7 @@ class AppDatabase extends _$AppDatabase {
         'expenses',
         'fuel_logs',
         'charging_logs',
+        'documents',
       ]) {
         await customStatement(
           'CREATE INDEX idx_${table}_vehicle ON $table (vehicle_id)',
@@ -189,6 +208,14 @@ class AppDatabase extends _$AppDatabase {
       await customStatement(
         'CREATE INDEX idx_trip_points_trip ON trip_points (trip_id)',
       );
+    },
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.createTable(documents);
+        await customStatement(
+          'CREATE INDEX idx_documents_vehicle ON documents (vehicle_id)',
+        );
+      }
     },
   );
 
@@ -206,11 +233,18 @@ class AppDatabase extends _$AppDatabase {
     consentRecords,
   ];
 
+  /// Alle Nutzerdaten für Sicherung, Auskunft und Löschung, auch die, die nur
+  /// auf dem Gerät liegen. Eltern ebenfalls vor Kindern.
+  List<TableInfo<Table, Object?>> get userTables => [
+    ...syncedTables,
+    documents,
+  ];
+
   /// Entfernt sämtliche Nutzerdaten. Geräteeinstellungen wie Sprache und
   /// Design bleiben erhalten, wenn [keepPreferences] gesetzt ist.
   Future<void> wipe({bool keepPreferences = true}) => transaction(() async {
     await delete(tripPoints).go();
-    for (final table in syncedTables.reversed) {
+    for (final table in userTables.reversed) {
       await delete(table).go();
     }
     if (keepPreferences) {

@@ -286,7 +286,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get deleteVehicleBody =>
-      'Verranno eliminati anche viaggi, manutenzioni e costi di questo veicolo.';
+      'Verranno eliminati anche viaggi, manutenzioni, costi e documenti di questo veicolo.';
 
   @override
   String get fuelPetrol => 'Benzina';
@@ -1024,7 +1024,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get backupHint =>
-      'Conserva il file fuori dal telefono, ad esempio su Google Drive o iCloud. Non è cifrato e contiene targa e VIN. I percorsi GPS non sono inclusi.';
+      'Conserva il file fuori dal telefono, ad esempio su Google Drive o iCloud. Non è cifrato e contiene targa, VIN e i documenti del fascicolo del veicolo. I percorsi GPS non sono inclusi.';
 
   @override
   String get backupCreate => 'Crea backup';
@@ -1140,4 +1140,122 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get autoDetectedBody =>
       'Era la tua auto? Apri AutoBuddy e conferma il viaggio.';
+
+  @override
+  String get documents => 'Fascicolo del veicolo';
+
+  @override
+  String get documentsHint =>
+      'Fatture, libretto di manutenzione, assicurazione';
+
+  @override
+  String documentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documenti',
+      one: '1 documento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get documentsEmptyTitle => 'Ancora nessun documento';
+
+  @override
+  String get documentsEmptyBody =>
+      'Archivia fatture, libretto di manutenzione o revisione. Così hai tutto insieme, anche per una futura vendita.';
+
+  @override
+  String get documentsLocal =>
+      'I documenti si trovano solo su questo dispositivo. Sono inclusi nel backup, ma non vengono sincronizzati con un account.';
+
+  @override
+  String get addDocument => 'Aggiungi documento';
+
+  @override
+  String get editDocument => 'Modifica documento';
+
+  @override
+  String get documentScan => 'Scansiona documento';
+
+  @override
+  String get documentFile => 'Scegli file';
+
+  @override
+  String get documentUnsupported =>
+      'Sono supportati PDF, JPG e PNG fino a 20 MB.';
+
+  @override
+  String get documentMissing => 'Il file non è più su questo dispositivo.';
+
+  @override
+  String get documentOpen => 'Visualizza documento';
+
+  @override
+  String get dcInvoice => 'Fattura';
+
+  @override
+  String get dcServiceBook => 'Libretto di manutenzione';
+
+  @override
+  String get dcInspection => 'Revisione';
+
+  @override
+  String get dcRegistration => 'Carta di circolazione';
+
+  @override
+  String get dcTitle => 'Certificato di proprietà';
+
+  @override
+  String get dcPurchase => 'Contratto d\'acquisto';
+
+  @override
+  String get dcWarranty => 'Garanzia';
+
+  @override
+  String get report => 'Dossier di vendita';
+
+  @override
+  String get reportBody =>
+      'Riunisce dati del veicolo, storico dei chilometri, manutenzioni e documenti scelti in un unico PDF. Lo vedi prima di condividerlo.';
+
+  @override
+  String get reportIds => 'Targa e VIN';
+
+  @override
+  String get reportCosts => 'Costi di officina con importi';
+
+  @override
+  String get reportNotes => 'Note su manutenzioni e costi';
+
+  @override
+  String get reportDocuments => 'Allega documenti';
+
+  @override
+  String get reportPrivacy =>
+      'Sulle fatture ci sono spesso nome e indirizzo. Controlla il dossier prima di consegnarlo.';
+
+  @override
+  String get reportCreate => 'Crea PDF';
+
+  @override
+  String get reportSeparate =>
+      'I PDF che non è stato possibile inserire vengono condivisi separatamente.';
+
+  @override
+  String get reportMileage => 'Storico dei chilometri';
+
+  @override
+  String get reportAttachments => 'Allegati';
+
+  @override
+  String reportDisclaimer(String date) {
+    return 'Creato con AutoBuddy il $date. Tutti i dati si basano su inserimenti personali e non sono stati verificati.';
+  }
+
+  @override
+  String signOutDocuments(String documents) {
+    return 'Attenzione: il fascicolo del veicolo ($documents) si trova solo su questo dispositivo e andrà perso uscendo. Crea prima un backup.';
+  }
 }

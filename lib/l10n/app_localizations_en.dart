@@ -286,7 +286,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteVehicleBody =>
-      'Trips, maintenance and costs of this vehicle will be deleted too.';
+      'Trips, maintenance, costs and documents of this vehicle will be deleted too.';
 
   @override
   String get fuelPetrol => 'Petrol';
@@ -1023,7 +1023,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupHint =>
-      'Keep the file somewhere other than this phone, such as Google Drive or iCloud. It is not encrypted and includes your plate and VIN. GPS routes are not included.';
+      'Keep the file somewhere other than this phone, such as Google Drive or iCloud. It is not encrypted and includes your plate, VIN and the documents in the vehicle file. GPS routes are not included.';
 
   @override
   String get backupCreate => 'Create backup';
@@ -1140,4 +1140,121 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get autoDetectedBody =>
       'Was that your car? Open AutoBuddy and confirm the trip.';
+
+  @override
+  String get documents => 'Vehicle file';
+
+  @override
+  String get documentsHint => 'Invoices, service book, insurance';
+
+  @override
+  String documentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documents',
+      one: '1 document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get documentsEmptyTitle => 'No documents yet';
+
+  @override
+  String get documentsEmptyBody =>
+      'Store invoices, your service book or inspection reports. Everything stays together, ready for a later sale.';
+
+  @override
+  String get documentsLocal =>
+      'Documents are stored on this device only. They are part of your backup but are not synced with an account.';
+
+  @override
+  String get addDocument => 'Add document';
+
+  @override
+  String get editDocument => 'Edit document';
+
+  @override
+  String get documentScan => 'Scan document';
+
+  @override
+  String get documentFile => 'Choose file';
+
+  @override
+  String get documentUnsupported =>
+      'PDF, JPG and PNG up to 20 MB are supported.';
+
+  @override
+  String get documentMissing => 'The file is no longer on this device.';
+
+  @override
+  String get documentOpen => 'View document';
+
+  @override
+  String get dcInvoice => 'Invoice';
+
+  @override
+  String get dcServiceBook => 'Service book';
+
+  @override
+  String get dcInspection => 'Inspection report';
+
+  @override
+  String get dcRegistration => 'Registration certificate';
+
+  @override
+  String get dcTitle => 'Vehicle title';
+
+  @override
+  String get dcPurchase => 'Purchase contract';
+
+  @override
+  String get dcWarranty => 'Warranty';
+
+  @override
+  String get report => 'Sales folder';
+
+  @override
+  String get reportBody =>
+      'Combines vehicle data, mileage history, maintenance and the selected documents in one PDF. You see it before you share it.';
+
+  @override
+  String get reportIds => 'Plate and VIN';
+
+  @override
+  String get reportCosts => 'Workshop costs with amounts';
+
+  @override
+  String get reportNotes => 'Notes on maintenance and costs';
+
+  @override
+  String get reportDocuments => 'Attach documents';
+
+  @override
+  String get reportPrivacy =>
+      'Invoices often show your name and address. Check the folder before you pass it on.';
+
+  @override
+  String get reportCreate => 'Create PDF';
+
+  @override
+  String get reportSeparate =>
+      'PDF files that could not be inserted are shared separately.';
+
+  @override
+  String get reportMileage => 'Mileage history';
+
+  @override
+  String get reportAttachments => 'Attachments';
+
+  @override
+  String reportDisclaimer(String date) {
+    return 'Created with AutoBuddy on $date. All details are based on the owner\'s own entries and have not been verified.';
+  }
+
+  @override
+  String signOutDocuments(String documents) {
+    return 'Caution: your vehicle file ($documents) is stored on this device only and will be lost when you sign out. Create a backup first.';
+  }
 }

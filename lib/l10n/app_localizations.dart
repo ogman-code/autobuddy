@@ -634,7 +634,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteVehicleBody.
   ///
   /// In de, this message translates to:
-  /// **'Fahrten, Wartungen und Kosten dieses Fahrzeugs werden ebenfalls gelöscht.'**
+  /// **'Fahrten, Wartungen, Kosten und Dokumente dieses Fahrzeugs werden ebenfalls gelöscht.'**
   String get deleteVehicleBody;
 
   /// No description provided for @fuelPetrol.
@@ -1966,7 +1966,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupHint.
   ///
   /// In de, this message translates to:
-  /// **'Speichere die Datei außerhalb des Handys, zum Beispiel in Google Drive oder iCloud. Sie ist nicht verschlüsselt und enthält auch Kennzeichen und FIN. GPS-Verläufe sind nicht dabei.'**
+  /// **'Speichere die Datei außerhalb des Handys, zum Beispiel in Google Drive oder iCloud. Sie ist nicht verschlüsselt und enthält auch Kennzeichen, FIN und die Dokumente der Fahrzeugakte. GPS-Verläufe sind nicht dabei.'**
   String get backupHint;
 
   /// No description provided for @backupCreate.
@@ -2172,6 +2172,204 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'War das dein Auto? Öffne AutoBuddy und bestätige die Fahrt.'**
   String get autoDetectedBody;
+
+  /// No description provided for @documents.
+  ///
+  /// In de, this message translates to:
+  /// **'Fahrzeugakte'**
+  String get documents;
+
+  /// No description provided for @documentsHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Rechnungen, Serviceheft, Versicherung'**
+  String get documentsHint;
+
+  /// No description provided for @documentsCount.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Dokument} other{{count} Dokumente}}'**
+  String documentsCount(int count);
+
+  /// No description provided for @documentsEmptyTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Dokumente'**
+  String get documentsEmptyTitle;
+
+  /// No description provided for @documentsEmptyBody.
+  ///
+  /// In de, this message translates to:
+  /// **'Lege Rechnungen, Serviceheft oder TÜV-Bericht ab. So hast du alles beisammen, auch für einen späteren Verkauf.'**
+  String get documentsEmptyBody;
+
+  /// No description provided for @documentsLocal.
+  ///
+  /// In de, this message translates to:
+  /// **'Dokumente liegen nur auf diesem Gerät. Sie sind in deiner Sicherung enthalten, werden aber nicht mit einem Konto abgeglichen.'**
+  String get documentsLocal;
+
+  /// No description provided for @addDocument.
+  ///
+  /// In de, this message translates to:
+  /// **'Dokument hinzufügen'**
+  String get addDocument;
+
+  /// No description provided for @editDocument.
+  ///
+  /// In de, this message translates to:
+  /// **'Dokument bearbeiten'**
+  String get editDocument;
+
+  /// No description provided for @documentScan.
+  ///
+  /// In de, this message translates to:
+  /// **'Dokument scannen'**
+  String get documentScan;
+
+  /// No description provided for @documentFile.
+  ///
+  /// In de, this message translates to:
+  /// **'Datei wählen'**
+  String get documentFile;
+
+  /// No description provided for @documentUnsupported.
+  ///
+  /// In de, this message translates to:
+  /// **'Möglich sind PDF, JPG und PNG bis 20 MB.'**
+  String get documentUnsupported;
+
+  /// No description provided for @documentMissing.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Datei ist auf diesem Gerät nicht mehr vorhanden.'**
+  String get documentMissing;
+
+  /// No description provided for @documentOpen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dokument ansehen'**
+  String get documentOpen;
+
+  /// No description provided for @dcInvoice.
+  ///
+  /// In de, this message translates to:
+  /// **'Rechnung'**
+  String get dcInvoice;
+
+  /// No description provided for @dcServiceBook.
+  ///
+  /// In de, this message translates to:
+  /// **'Serviceheft'**
+  String get dcServiceBook;
+
+  /// No description provided for @dcInspection.
+  ///
+  /// In de, this message translates to:
+  /// **'TÜV-Bericht'**
+  String get dcInspection;
+
+  /// No description provided for @dcRegistration.
+  ///
+  /// In de, this message translates to:
+  /// **'Fahrzeugschein'**
+  String get dcRegistration;
+
+  /// No description provided for @dcTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Fahrzeugbrief'**
+  String get dcTitle;
+
+  /// No description provided for @dcPurchase.
+  ///
+  /// In de, this message translates to:
+  /// **'Kaufvertrag'**
+  String get dcPurchase;
+
+  /// No description provided for @dcWarranty.
+  ///
+  /// In de, this message translates to:
+  /// **'Garantie'**
+  String get dcWarranty;
+
+  /// No description provided for @report.
+  ///
+  /// In de, this message translates to:
+  /// **'Verkaufsmappe'**
+  String get report;
+
+  /// No description provided for @reportBody.
+  ///
+  /// In de, this message translates to:
+  /// **'Fasst Fahrzeugdaten, Kilometerverlauf, Wartungen und die gewählten Dokumente in einer PDF-Datei zusammen. Du siehst sie, bevor du sie teilst.'**
+  String get reportBody;
+
+  /// No description provided for @reportIds.
+  ///
+  /// In de, this message translates to:
+  /// **'Kennzeichen und FIN'**
+  String get reportIds;
+
+  /// No description provided for @reportCosts.
+  ///
+  /// In de, this message translates to:
+  /// **'Werkstattkosten mit Beträgen'**
+  String get reportCosts;
+
+  /// No description provided for @reportNotes.
+  ///
+  /// In de, this message translates to:
+  /// **'Notizen zu Wartungen und Kosten'**
+  String get reportNotes;
+
+  /// No description provided for @reportDocuments.
+  ///
+  /// In de, this message translates to:
+  /// **'Dokumente anhängen'**
+  String get reportDocuments;
+
+  /// No description provided for @reportPrivacy.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf Rechnungen stehen oft Name und Anschrift. Sieh die Mappe durch, bevor du sie weitergibst.'**
+  String get reportPrivacy;
+
+  /// No description provided for @reportCreate.
+  ///
+  /// In de, this message translates to:
+  /// **'PDF erstellen'**
+  String get reportCreate;
+
+  /// No description provided for @reportSeparate.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht einfügbare PDF-Dateien werden einzeln geteilt.'**
+  String get reportSeparate;
+
+  /// No description provided for @reportMileage.
+  ///
+  /// In de, this message translates to:
+  /// **'Kilometerverlauf'**
+  String get reportMileage;
+
+  /// No description provided for @reportAttachments.
+  ///
+  /// In de, this message translates to:
+  /// **'Anhang'**
+  String get reportAttachments;
+
+  /// No description provided for @reportDisclaimer.
+  ///
+  /// In de, this message translates to:
+  /// **'Erstellt mit AutoBuddy am {date}. Alle Angaben beruhen auf eigenen Eintragungen und wurden nicht geprüft.'**
+  String reportDisclaimer(String date);
+
+  /// No description provided for @signOutDocuments.
+  ///
+  /// In de, this message translates to:
+  /// **'Achtung: Die Fahrzeugakte ({documents}) liegt nur auf diesem Gerät und geht beim Abmelden verloren. Erstelle vorher eine Sicherung.'**
+  String signOutDocuments(String documents);
 }
 
 class _AppLocalizationsDelegate

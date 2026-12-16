@@ -285,7 +285,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deleteVehicleBody =>
-      'Bu aracın sürüşleri, bakımları ve giderleri de silinir.';
+      'Bu aracın sürüşleri, bakımları, giderleri ve belgeleri de silinir.';
 
   @override
   String get fuelPetrol => 'Benzin';
@@ -1018,7 +1018,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupHint =>
-      'Dosyayı telefonun dışında, örneğin Google Drive veya iCloud\'da sakla. Şifreli değildir; plaka ve şasi numarasını içerir. GPS rotaları dahil değildir.';
+      'Dosyayı telefonun dışında, örneğin Google Drive veya iCloud\'da sakla. Şifreli değildir; plaka, şasi numarası ve araç dosyasındaki belgeleri içerir. GPS rotaları dahil değildir.';
 
   @override
   String get backupCreate => 'Yedek oluştur';
@@ -1134,4 +1134,120 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get autoDetectedBody =>
       'Bu senin araban mıydı? AutoBuddy’yi aç ve sürüşü onayla.';
+
+  @override
+  String get documents => 'Araç dosyası';
+
+  @override
+  String get documentsHint => 'Faturalar, servis defteri, sigorta';
+
+  @override
+  String documentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count belge',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get documentsEmptyTitle => 'Henüz belge yok';
+
+  @override
+  String get documentsEmptyBody =>
+      'Faturaları, servis defterini veya muayene raporunu sakla. Böylece her şey bir arada olur, ileride satarken de.';
+
+  @override
+  String get documentsLocal =>
+      'Belgeler yalnızca bu cihazda saklanır. Yedeğine dahildir ama bir hesapla eşitlenmez.';
+
+  @override
+  String get addDocument => 'Belge ekle';
+
+  @override
+  String get editDocument => 'Belgeyi düzenle';
+
+  @override
+  String get documentScan => 'Belge tara';
+
+  @override
+  String get documentFile => 'Dosya seç';
+
+  @override
+  String get documentUnsupported =>
+      '20 MB\'a kadar PDF, JPG ve PNG desteklenir.';
+
+  @override
+  String get documentMissing => 'Dosya artık bu cihazda değil.';
+
+  @override
+  String get documentOpen => 'Belgeyi görüntüle';
+
+  @override
+  String get dcInvoice => 'Fatura';
+
+  @override
+  String get dcServiceBook => 'Servis defteri';
+
+  @override
+  String get dcInspection => 'Muayene raporu';
+
+  @override
+  String get dcRegistration => 'Araç ruhsatı';
+
+  @override
+  String get dcTitle => 'Araç tescil belgesi';
+
+  @override
+  String get dcPurchase => 'Satış sözleşmesi';
+
+  @override
+  String get dcWarranty => 'Garanti';
+
+  @override
+  String get report => 'Satış dosyası';
+
+  @override
+  String get reportBody =>
+      'Araç bilgilerini, kilometre geçmişini, bakımları ve seçilen belgeleri tek bir PDF\'de toplar. Paylaşmadan önce görürsün.';
+
+  @override
+  String get reportIds => 'Plaka ve şasi numarası';
+
+  @override
+  String get reportCosts => 'Tutarlarıyla servis giderleri';
+
+  @override
+  String get reportNotes => 'Bakım ve gider notları';
+
+  @override
+  String get reportDocuments => 'Belgeleri ekle';
+
+  @override
+  String get reportPrivacy =>
+      'Faturalarda çoğu zaman ad ve adres yazar. Dosyayı paylaşmadan önce kontrol et.';
+
+  @override
+  String get reportCreate => 'PDF oluştur';
+
+  @override
+  String get reportSeparate =>
+      'Eklenemeyen PDF dosyaları ayrı olarak paylaşılır.';
+
+  @override
+  String get reportMileage => 'Kilometre geçmişi';
+
+  @override
+  String get reportAttachments => 'Ekler';
+
+  @override
+  String reportDisclaimer(String date) {
+    return '$date tarihinde AutoBuddy ile oluşturuldu. Tüm bilgiler kullanıcının kendi kayıtlarına dayanır ve doğrulanmamıştır.';
+  }
+
+  @override
+  String signOutDocuments(String documents) {
+    return 'Dikkat: Araç dosyan ($documents) yalnızca bu cihazda ve çıkış yapınca silinir. Önce bir yedek oluştur.';
+  }
 }

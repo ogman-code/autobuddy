@@ -14,6 +14,7 @@ import '../../../core/widgets/common.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../auth/presentation/auth_screens.dart';
 import '../../detection/data/trip_detector.dart';
+import '../../documents/data/document_repository.dart';
 import '../../garage/presentation/vehicle_photo.dart';
 import '../../notifications/data/notification_service.dart';
 import '../../notifications/domain/reminder_planner.dart';
@@ -224,10 +225,15 @@ class _AccountPanel extends ConsumerWidget {
 
   Future<void> _signOut(BuildContext context, WidgetRef ref) async {
     final l = context.l;
+    final documents = await ref.read(documentRepositoryProvider).count();
+    if (!context.mounted) return;
     if (!await confirm(
           context,
           title: l.signOut,
-          body: l.signOutBody,
+          body: documents == 0
+              ? l.signOutBody
+              : '${l.signOutBody}\n\n'
+                    '${l.signOutDocuments(l.documentsCount(documents))}',
           action: l.signOut,
         ) ||
         !context.mounted) {
@@ -321,6 +327,7 @@ Future<void> wipeLocalData(WidgetRef ref) async {
   if (detector.isSupported) await detector.clear();
   await ref.read(databaseProvider).wipe();
   await ref.read(photoStoreProvider).deleteAll();
+  await ref.read(documentStoreProvider).deleteAll();
   await ref.read(settingsProvider.notifier).reload();
 }
 

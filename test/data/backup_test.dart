@@ -3,6 +3,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:autobuddy/core/database/app_database.dart';
+import 'package:autobuddy/features/documents/data/document_repository.dart';
+import 'package:autobuddy/features/documents/domain/document_types.dart';
 import 'package:autobuddy/features/expenses/data/expense_repository.dart';
 import 'package:autobuddy/features/expenses/domain/expense_stats.dart';
 import 'package:autobuddy/features/garage/data/vehicle_repository.dart';
@@ -22,12 +24,15 @@ class _Phone {
     vehicles = VehicleRepository(db, () => now);
     trips = TripRepository(db, () => now);
     expenses = ExpenseRepository(db, () => now, vehicles);
-    backup = BackupService(db, photos, () => now);
+    backup = BackupService(db, photos, files, () => now);
+    documents = DocumentRepository(db, files, () => now);
   }
   final Directory dir;
   final db = memoryDatabase();
   final now = DateTime.utc(2026, 6, 1, 8);
   late final photos = PhotoStore(dir);
+  late final files = DocumentStore(Directory('${dir.path}_dokumente'));
+  late final DocumentRepository documents;
   late final VehicleRepository vehicles;
   late final TripRepository trips;
   late final ExpenseRepository expenses;
@@ -123,6 +128,51 @@ void main() {
     expect((await fresh.vehicles.watchAll().first).single.model, 'Golf');
     expect(await fresh.trips.watchAll().first, hasLength(1));
     expect(fresh.photos.file(_photo).existsSync(), isTrue);
+  });
+
+  Future<String> fillDocument() async {
+    final car = await fill();
+    final source = File('${base.path}/rechnung')
+      ..writeAsStringSync('%PDF-1.4 Inhalt');
+    await old.documents.add(
+      source,
+      vehicleId: car,
+      category: DocumentCategory.invoice,
+      title: 'Bremsen',
+    );
+    return car;
+  }
+
+  test('Dokumente ziehen mit um', () async {
+    final car = await fillDocument();
+    await fresh.backup.restore(await old.backup.create());
+    final d = (await fresh.documents.watch(car).first).single;
+    expect(d.title, 'Bremsen');
+    expect(fresh.files.file(d.fileName).readAsStringSync(), '%PDF-1.4 Inhalt');
+  });
+
+  test('Sicherungen ohne Fahrzeugakte bleiben lesbar', () async {
+    final car = await fillDocument();
+    final bytes = edit(await old.backup.create(), (m) {
+      m['version'] = 1;
+      m.remove('documents');
+      (m['tables'] as Map).remove('documents');
+    });
+    await old.backup.restore(bytes);
+    expect(await old.documents.watch(car).first, isEmpty);
+    expect(old.files.directory.listSync(), isEmpty);
+  });
+
+  test('Dokumente schreiben nicht außerhalb ihres Ordners', () async {
+    await fillDocument();
+    final bytes = edit(
+      await old.backup.create(),
+      (m) => m['documents'] = {'../../boese.pdf': 'AAAA'},
+    );
+    await expectLater(
+      fresh.backup.restore(bytes),
+      problem(BackupProblem.invalid),
+    );
   });
 
   test('GPS-Positionen sind nicht enthalten', () async {

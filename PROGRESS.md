@@ -8,8 +8,8 @@ Phase 1 und 2 sind umgesetzt, aus Phase 3 der Tracking-Kern und die GPS-Aufzeich
 
 | Was | Wie |
 |---|---|
-| 133 Flutter-Tests | Logik, lokale Datenbank, Sicherung, Sync, Aufzeichnung, Nutzerabläufe, große Schrift auf kleinem Display in 6 Sprachen |
-| 7 Swift-Tests | Beginn und Ende erkannter Fahrten, im iOS-Simulator |
+| 144 Flutter-Tests | Logik, lokale Datenbank, Sicherung, Sync, Aufzeichnung, Nutzerabläufe, große Schrift auf kleinem Display in 6 Sprachen |
+| 10 Swift-Tests | Beginn und Ende erkannter Fahrten, Scans und Zusammenfügen von PDF-Dateien, im iOS-Simulator |
 | 18 Datenbanktests | Migration und Zugriffsrechte auf PostgreSQL (PGlite) |
 | `flutter analyze` | keine Befunde |
 | Edge Function `delete-account` | nur Typprüfung, nicht ausgeführt |
@@ -43,6 +43,7 @@ Phase 1 und 2 sind umgesetzt, aus Phase 3 der Tracking-Kern und die GPS-Aufzeich
 
 ## Bekannte Einschränkungen
 
+- Fahrzeugakte: Dokumentenscanner und Vorschau sind auf dem Gerät noch nicht geprüft. Dokumente werden nicht mit dem Konto abgeglichen.
 - Automatische Fahrterkennung nur unter iOS und noch ohne Testfahrt. Die ersten paar hundert Meter können fehlen.
 - Der KI-Assistent fehlt. Eine Schaltfläche ohne Funktion gibt es bewusst nicht.
 - Fahrzeugfotos und GPS-Verläufe werden nicht zwischen Geräten abgeglichen.

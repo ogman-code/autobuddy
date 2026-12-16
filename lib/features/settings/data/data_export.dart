@@ -14,7 +14,7 @@ class DataExporter {
 
   Future<String> toJson() async {
     final tables = <String, Object?>{};
-    for (final table in <TableInfo>[..._db.syncedTables, _db.tripPoints]) {
+    for (final table in <TableInfo>[..._db.userTables, _db.tripPoints]) {
       final name = table.actualTableName;
       final deleted = table.columnsByName.containsKey('deleted_at')
           ? ' WHERE deleted_at IS NULL'

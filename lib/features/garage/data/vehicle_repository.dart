@@ -128,7 +128,7 @@ class VehicleRepository {
     await (_db.delete(
       _db.tripPoints,
     )..where((p) => p.tripId.isIn(tripIds))).go();
-    for (final table in _db.syncedTables) {
+    for (final table in _db.userTables) {
       final name = table.actualTableName;
       final column = name == 'vehicles' ? 'id' : 'vehicle_id';
       if (!table.columnsByName.containsKey(column)) continue;

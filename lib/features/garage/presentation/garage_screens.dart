@@ -6,6 +6,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../documents/data/document_repository.dart';
 import '../../maintenance/data/maintenance_repository.dart';
 import '../../maintenance/domain/maintenance_schedule.dart';
 import '../../maintenance/presentation/maintenance_labels.dart';
@@ -168,6 +169,7 @@ class VehicleDetailScreen extends ConsumerWidget {
     final odo = ref.watch(odometerProvider(id));
     final active = ref.watch(activeVehicleProvider).value?.id == id;
     final readings = ref.watch(readingsProvider(id)).value ?? const [];
+    final documents = ref.watch(documentsProvider(id)).value?.length ?? 0;
 
     Widget row(String label, String? value) => Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -258,6 +260,17 @@ class VehicleDetailScreen extends ConsumerWidget {
                 title: Text(l.maintenance),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => context.push('/vehicle/$id/maintenance'),
+              ),
+              ListTile(
+                leading: const IconBadge(Icons.folder_rounded),
+                title: Text(l.documents),
+                subtitle: Text(
+                  documents == 0
+                      ? l.documentsHint
+                      : l.documentsCount(documents),
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push('/vehicle/$id/documents'),
               ),
               if (!active)
                 ListTile(

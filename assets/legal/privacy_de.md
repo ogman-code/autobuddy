@@ -14,7 +14,7 @@ Im Gastmodus speichert AutoBuddy deine Daten ausschließlich auf deinem Gerät. 
 
 Wenn du ein Konto anlegst, speichern wir deine E-Mail-Adresse und gleichen deine Daten mit unserem Server ab. Dienstleister ist Supabase [Vertragspartner, Serverstandort, Auftragsverarbeitungsvertrag]. Rechtsgrundlage ist die Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO).
 
-Abgeglichen werden: Fahrzeugdaten einschließlich Kennzeichen und Fahrgestellnummer, Tachostände, Fahrten (Zeit, Strecke, von dir eingetragene Orte), Wartungen, Kosten und deine Einwilligungen. Fahrzeugfotos und GPS-Verläufe bleiben auf deinem Gerät.
+Abgeglichen werden: Fahrzeugdaten einschließlich Kennzeichen und Fahrgestellnummer, Tachostände, Fahrten (Zeit, Strecke, von dir eingetragene Orte), Wartungen, Kosten und deine Einwilligungen. Fahrzeugfotos, Dokumente der Fahrzeugakte und GPS-Verläufe bleiben auf deinem Gerät.
 
 ## Standort
 
@@ -26,7 +26,11 @@ Die automatische Fahrterkennung (nur iPhone) ist ausgeschaltet, bis du sie einsc
 
 ## Kamera und Fotos
 
-Der Zugriff dient dem Fahrzeugfoto sowie dem Auslesen von Belegen und Tacho. Es geht nur um Bilder, die du selbst auswählst oder aufnimmst. Belege und Tachofotos wertet dein Gerät selbst aus; AutoBuddy überträgt und speichert diese Bilder nicht, sondern nur die Werte, die du übernimmst.
+Der Zugriff dient dem Fahrzeugfoto dem Ablegen von Dokumenten sowie dem Auslesen von Belegen und Tacho. Es geht nur um Bilder, die du selbst auswählst oder aufnimmst. Belege und Tachofotos wertet dein Gerät selbst aus; AutoBuddy überträgt und speichert diese Bilder nicht, sondern nur die Werte, die du übernimmst.
+
+## Fahrzeugakte
+
+Dokumente, die du scannst oder auswählst, speichert AutoBuddy auf deinem Gerät. Sie sind in der Sicherungsdatei enthalten, die du selbst erstellst; diese ist nicht verschlüsselt. Die Verkaufsmappe entsteht auf deinem Gerät und verlässt es nur, wenn du sie teilst.
 
 ## Speicherdauer
 

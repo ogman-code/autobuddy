@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,6 +15,9 @@ import '../features/auth/presentation/auth_screens.dart';
 import '../features/dashboard/presentation/home_screen.dart';
 import '../features/detection/data/trip_detector.dart';
 import '../features/detection/presentation/detection_screen.dart';
+import '../features/documents/data/document_repository.dart';
+import '../features/documents/presentation/documents_screen.dart';
+import '../features/documents/presentation/report_screen.dart';
 import '../features/expenses/data/expense_repository.dart';
 import '../features/expenses/presentation/costs_screen.dart';
 import '../features/expenses/presentation/expense_form_screen.dart';
@@ -101,6 +105,40 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: 'maintenance',
             builder: (_, s) =>
                 MaintenanceScreen(vehicleId: s.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'documents',
+            builder: (_, s) =>
+                DocumentsScreen(vehicleId: s.pathParameters['id']!),
+            routes: [
+              GoRoute(
+                path: 'new',
+                // Die gewählte Datei überlebt keinen Neustart der App.
+                redirect: (_, s) => s.extra is File
+                    ? null
+                    : '/vehicle/${s.pathParameters['id']}/documents',
+                builder: (_, s) => DocumentFormScreen(
+                  vehicleId: s.pathParameters['id']!,
+                  file: s.extra! as File,
+                ),
+              ),
+              GoRoute(
+                path: ':document',
+                builder: (_, s) => _Loaded<Document>(
+                  select: (ref) => ref
+                      .watch(documentsProvider(s.pathParameters['id']!))
+                      .value
+                      ?.where((d) => d.id == s.pathParameters['document'])
+                      .firstOrNull,
+                  builder: (d) =>
+                      DocumentFormScreen(vehicleId: d.vehicleId, document: d),
+                ),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'report',
+            builder: (_, s) => ReportScreen(vehicleId: s.pathParameters['id']!),
           ),
         ],
       ),
@@ -279,6 +317,7 @@ class _AutoBuddyAppState extends ConsumerState<AutoBuddyApp> {
         .purgeRoutes(
           olderThanDays: ref.read(settingsProvider).routeRetentionDays,
         );
+    if (mounted) await ref.read(documentRepositoryProvider).cleanUp();
   }
 
   @override

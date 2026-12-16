@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:autobuddy/app/app.dart';
 import 'package:autobuddy/core/database/app_database.dart';
 import 'package:autobuddy/core/providers.dart';
 import 'package:autobuddy/core/sync/sync_engine.dart';
 import 'package:autobuddy/features/detection/data/trip_detector.dart';
+import 'package:autobuddy/features/documents/data/document_device.dart';
+import 'package:autobuddy/features/documents/data/document_repository.dart';
 import 'package:autobuddy/features/garage/presentation/vehicle_photo.dart';
 import 'package:autobuddy/features/notifications/data/notification_service.dart';
 import 'package:autobuddy/features/scan/data/text_scanner.dart';
@@ -94,6 +97,33 @@ class FakeScanner implements TextScanner {
 
   @override
   Future<List<ScanLine>?> scan(ImageSource source) async => lines;
+}
+
+class FakeDocumentDevice implements DocumentDevice {
+  File? picked;
+  final List<String> previewed = [];
+  List<File> appended = [];
+
+  /// Inhalt der zuletzt gezeigten Datei.
+  Uint8List? content;
+
+  @override
+  List<DocumentSource> get sources => DocumentSource.values;
+  @override
+  bool get canPreview => true;
+  @override
+  Future<File?> pick(DocumentSource source) async => picked;
+  @override
+  Future<void> preview(File file, {required String title}) async {
+    previewed.add(title);
+    content = file.readAsBytesSync();
+  }
+
+  @override
+  Future<List<File>> append(File base, List<File> files) async {
+    appended = files;
+    return [];
+  }
 }
 
 class FakeLocation implements LocationSource {
@@ -188,6 +218,12 @@ class TestApp {
         photoStoreProvider.overrideWithValue(
           PhotoStore(Directory('${Directory.systemTemp.path}/autobuddy_test')),
         ),
+        documentDeviceProvider.overrideWithValue(documents),
+        documentStoreProvider.overrideWithValue(
+          DocumentStore(
+            Directory('${Directory.systemTemp.path}/autobuddy_test_documents'),
+          ),
+        ),
       ],
     );
   }
@@ -195,6 +231,7 @@ class TestApp {
   final AppDatabase db = memoryDatabase();
   final FakeNotifications notifications = FakeNotifications();
   final FakeDetector detector = FakeDetector();
+  final FakeDocumentDevice documents = FakeDocumentDevice();
   final FakeScanner scanner = FakeScanner();
   final FakeSurfaces surfaces = FakeSurfaces();
   final FakeLocation location = FakeLocation();

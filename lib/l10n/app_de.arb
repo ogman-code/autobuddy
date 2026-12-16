@@ -88,7 +88,7 @@
   "sectionBasics": "Grunddaten",
   "sectionTech": "Technik",
   "sectionPurchase": "Kauf",
-  "deleteVehicleBody": "Fahrten, Wartungen und Kosten dieses Fahrzeugs werden ebenfalls gelöscht.",
+  "deleteVehicleBody": "Fahrten, Wartungen, Kosten und Dokumente dieses Fahrzeugs werden ebenfalls gelöscht.",
   "fuelPetrol": "Benzin",
   "fuelDiesel": "Diesel",
   "fuelHybrid": "Hybrid",
@@ -432,7 +432,7 @@
   "syncNever": "Noch nicht synchronisiert",
   "licenses": "Open-Source-Lizenzen",
   "backup": "Sicherung",
-  "backupHint": "Speichere die Datei außerhalb des Handys, zum Beispiel in Google Drive oder iCloud. Sie ist nicht verschlüsselt und enthält auch Kennzeichen und FIN. GPS-Verläufe sind nicht dabei.",
+  "backupHint": "Speichere die Datei außerhalb des Handys, zum Beispiel in Google Drive oder iCloud. Sie ist nicht verschlüsselt und enthält auch Kennzeichen, FIN und die Dokumente der Fahrzeugakte. GPS-Verläufe sind nicht dabei.",
   "backupCreate": "Sicherung erstellen",
   "backupRestore": "Sicherung wiederherstellen",
   "backupRestoreBody": "Alle Daten auf diesem Gerät werden durch den Inhalt der Sicherung ersetzt.",
@@ -480,5 +480,59 @@
   "autoDetectReady": "Erkennung ist aktiv",
   "autoDetectNeedsAlways": "Bitte erlaube in den Einstellungen unter Standort „Immer“ und „Genauer Standort“.",
   "autoDetectedTitle": "Fahrt erkannt",
-  "autoDetectedBody": "War das dein Auto? Öffne AutoBuddy und bestätige die Fahrt."
+  "autoDetectedBody": "War das dein Auto? Öffne AutoBuddy und bestätige die Fahrt.",
+  "documents": "Fahrzeugakte",
+  "documentsHint": "Rechnungen, Serviceheft, Versicherung",
+  "documentsCount": "{count, plural, =1{1 Dokument} other{{count} Dokumente}}",
+  "@documentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "documentsEmptyTitle": "Noch keine Dokumente",
+  "documentsEmptyBody": "Lege Rechnungen, Serviceheft oder TÜV-Bericht ab. So hast du alles beisammen, auch für einen späteren Verkauf.",
+  "documentsLocal": "Dokumente liegen nur auf diesem Gerät. Sie sind in deiner Sicherung enthalten, werden aber nicht mit einem Konto abgeglichen.",
+  "addDocument": "Dokument hinzufügen",
+  "editDocument": "Dokument bearbeiten",
+  "documentScan": "Dokument scannen",
+  "documentFile": "Datei wählen",
+  "documentUnsupported": "Möglich sind PDF, JPG und PNG bis 20 MB.",
+  "documentMissing": "Die Datei ist auf diesem Gerät nicht mehr vorhanden.",
+  "documentOpen": "Dokument ansehen",
+  "dcInvoice": "Rechnung",
+  "dcServiceBook": "Serviceheft",
+  "dcInspection": "TÜV-Bericht",
+  "dcRegistration": "Fahrzeugschein",
+  "dcTitle": "Fahrzeugbrief",
+  "dcPurchase": "Kaufvertrag",
+  "dcWarranty": "Garantie",
+  "report": "Verkaufsmappe",
+  "reportBody": "Fasst Fahrzeugdaten, Kilometerverlauf, Wartungen und die gewählten Dokumente in einer PDF-Datei zusammen. Du siehst sie, bevor du sie teilst.",
+  "reportIds": "Kennzeichen und FIN",
+  "reportCosts": "Werkstattkosten mit Beträgen",
+  "reportNotes": "Notizen zu Wartungen und Kosten",
+  "reportDocuments": "Dokumente anhängen",
+  "reportPrivacy": "Auf Rechnungen stehen oft Name und Anschrift. Sieh die Mappe durch, bevor du sie weitergibst.",
+  "reportCreate": "PDF erstellen",
+  "reportSeparate": "Nicht einfügbare PDF-Dateien werden einzeln geteilt.",
+  "reportMileage": "Kilometerverlauf",
+  "reportAttachments": "Anhang",
+  "reportDisclaimer": "Erstellt mit AutoBuddy am {date}. Alle Angaben beruhen auf eigenen Eintragungen und wurden nicht geprüft.",
+  "@reportDisclaimer": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "signOutDocuments": "Achtung: Die Fahrzeugakte ({documents}) liegt nur auf diesem Gerät und geht beim Abmelden verloren. Erstelle vorher eine Sicherung.",
+  "@signOutDocuments": {
+    "placeholders": {
+      "documents": {
+        "type": "String"
+      }
+    }
+  }
 }

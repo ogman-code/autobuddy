@@ -82,9 +82,9 @@
 	<key>NSMotionUsageDescription</key>
 	<string>Damit unterscheidet AutoBuddy Autofahrten von Radfahrten.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Damit fotografierst du dein Fahrzeug, Belege und den Tacho.</string>
+	<string>Damit fotografierst du dein Fahrzeug, Dokumente, Belege und den Tacho.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Damit wählst du ein Foto deines Fahrzeugs, eines Belegs oder des Tachos aus.</string>
+	<string>Damit wählst du ein Foto deines Fahrzeugs, eines Dokuments, eines Belegs oder des Tachos aus.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIBackgroundModes</key>

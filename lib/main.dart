@@ -7,6 +7,7 @@ import 'app/app.dart';
 import 'core/database/app_database.dart';
 import 'core/providers.dart';
 import 'features/auth/data/auth_repository.dart';
+import 'features/documents/data/document_repository.dart';
 import 'features/garage/presentation/vehicle_photo.dart';
 import 'features/notifications/data/notification_service.dart';
 import 'features/settings/data/settings_controller.dart';
@@ -23,6 +24,7 @@ Future<void> main() async {
   final notifications = LocalNotificationService();
   final settings = await Settings.load(database);
   final photos = await PhotoStore.open();
+  final documents = await DocumentStore.open();
 
   // Beides ist verzichtbar: Ohne Backend läuft der Gastmodus, ohne
   // Benachrichtigungen bleiben die Fälligkeiten in der App sichtbar.
@@ -35,6 +37,7 @@ Future<void> main() async {
         databaseProvider.overrideWithValue(database),
         initialSettingsProvider.overrideWithValue(settings),
         photoStoreProvider.overrideWithValue(photos),
+        documentStoreProvider.overrideWithValue(documents),
         notificationServiceProvider.overrideWithValue(notifications),
         supabaseClientProvider.overrideWithValue(client),
       ],

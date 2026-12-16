@@ -45,11 +45,12 @@
 
 - [ ] AutoBuddy AI über Edge Function mit Kontingent und Kostenbremse, Schaltfläche in der App
 - [ ] Warnleuchten-Scanner
-- [ ] Fahrzeugakte mit privatem Speicher (Bucket und Policies sind angelegt)
+- [~] Fahrzeugakte auf dem Gerät, Dokumentenscanner unter iOS, Verkaufsmappe als PDF (Scanner nur auf dem Gerät prüfbar)
+- [ ] Fahrzeugakte mit dem Konto abgleichen (Bucket und Policies sind angelegt, Dokumentdatum fehlt auf dem Server)
 - [~] OCR für Tacho und Belege unter iOS, auf dem Gerät
 - [ ] OCR für Android
 - [ ] Parkplatz-Finder
-- [ ] Export als PDF und CSV
+- [ ] Fahrtenbuch als PDF und CSV exportieren
 
 - [x] Monats- und Jahresrückblick, als Bild teilbar
 - [~] iOS-Widget für Home- und Sperrbildschirm (ab iOS 17)

@@ -12,11 +12,13 @@
 		208ADA3152053D4487840392 /* TripDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CE2CD857A105FB9296ED76 /* TripDetector.swift */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
+		5257E772D75FA6792BA93E03 /* DocumentTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5EF94226869F36FC4C4D112 /* DocumentTools.swift */; };
 		67DB4A1D94DA6BD14BABA5F5 /* DetectorChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20201B73B471ED7683D7DE70 /* DetectorChannel.swift */; };
 		7033FFE1E0F4BFF3177C8C2B /* ScanChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72071C7B9B4626EF9AA07956 /* ScanChannel.swift */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
+		7FE18575746B6093EAF97EF9 /* DocumentChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D543C40F0DD361841BF9A906 /* DocumentChannel.swift */; };
 		84805A526D8C667626D9CFF8 /* SurfaceChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 272DD053DE4B3A5801979670 /* SurfaceChannel.swift */; };
 		89B61058BCBE035B719EE95B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CBB49530BC6DC9778778990A /* Foundation.framework */; };
 		8C4603ACE78105DD212196DB /* TripActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B66D0087B444B8B14A9BA48 /* TripActivityAttributes.swift */; };
@@ -100,6 +102,8 @@
 		B3603D5862EB19CBD7505059 /* TripDetectorCore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TripDetectorCore.swift; sourceTree = "<group>"; };
 		B7182EC33B03C01F1375A42C /* AutoBuddyWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AutoBuddyWidget.swift; sourceTree = "<group>"; };
 		CBB49530BC6DC9778778990A /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		D543C40F0DD361841BF9A906 /* DocumentChannel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DocumentChannel.swift; sourceTree = "<group>"; };
+		E5EF94226869F36FC4C4D112 /* DocumentTools.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DocumentTools.swift; sourceTree = "<group>"; };
 		EC4A4F5FF6F83A482C45319E /* AutoBuddyWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AutoBuddyWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -196,6 +200,8 @@
 				B3603D5862EB19CBD7505059 /* TripDetectorCore.swift */,
 				A1CE2CD857A105FB9296ED76 /* TripDetector.swift */,
 				20201B73B471ED7683D7DE70 /* DetectorChannel.swift */,
+				E5EF94226869F36FC4C4D112 /* DocumentTools.swift */,
+				D543C40F0DD361841BF9A906 /* DocumentChannel.swift */,
 			);
 			path = Runner;
 			sourceTree = "<group>";
@@ -424,6 +430,8 @@
 				BC0D39F3E22C5E9EE0582097 /* TripDetectorCore.swift in Sources */,
 				208ADA3152053D4487840392 /* TripDetector.swift in Sources */,
 				67DB4A1D94DA6BD14BABA5F5 /* DetectorChannel.swift in Sources */,
+				5257E772D75FA6792BA93E03 /* DocumentTools.swift in Sources */,
+				7FE18575746B6093EAF97EF9 /* DocumentChannel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
